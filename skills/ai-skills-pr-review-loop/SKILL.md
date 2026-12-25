@@ -102,8 +102,8 @@ after an independent local review subagent has reviewed the latest push.
     a pointer to the earlier rationale after confirming that it still holds.
 13. If fixes were pushed, restart the same post-push review cycle for that PR
    with a new reviewer instead of treating earlier review results as
-   sufficient. After 5 rounds that each still produced valid findings, stop
-   the loop for that PR and ask the user how to proceed.
+   sufficient. When `valid-finding-rounds` reaches 5, stop the loop for that PR
+   and ask the user how to proceed.
 14. If no push was needed, verify the PR remains focused on the linked issue
    and the PR body contains the issue-closing link, then evaluate the
    review-readiness gate from `references/review-loop-state.md`.
@@ -123,7 +123,7 @@ after an independent local review subagent has reviewed the latest push.
 - one posted GitHub review per completed round, pinned to the reviewed head
   commit and labelled as an independent local agent review
 - low-confidence finding audit status for the latest reviewed head:
-  `completed` or `not-applicable`
+  `pending`, `completed`, or `not-applicable`
 - captured session preferences or explicit note that the loop was skipped
 - handled review threads with explicit valid or invalid classification,
   required replies, and final resolution
@@ -171,10 +171,10 @@ after an independent local review subagent has reviewed the latest push.
   user prompt
 - no PR is marked merge-ready without a completed post-push review for its
   latest head commit
-- the latest head commit has a posted review from an independent local subagent
-  whose `commit_id` equals that head
-- the latest reviewed head has a recorded low-confidence finding audit status
-  of `completed` or `not-applicable`
+- every PR reported as clean or merge-ready has a posted review from an
+  independent local subagent whose `commit_id` equals its latest head, and a
+  low-confidence finding audit status of `completed` or `not-applicable`
+- every other PR names its review state and the concrete reason it is not clean
 - each merge-ready PR is focused on its linked issue and has an issue-closing
   link in the PR body
 - each completed review round classified handled findings as valid or invalid,

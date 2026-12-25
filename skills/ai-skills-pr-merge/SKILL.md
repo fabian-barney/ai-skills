@@ -18,9 +18,9 @@ merge authority is explicit.
 - use when deciding whether a PR is merge-ready
 - use when executing a merge in a GitHub-based review workflow
 - use as the merge child skill under skill `ai-skills-pr-review`
-- when the current head still lacks its independent local review, report
-  not-ready and name skill `ai-skills-pr-review-loop` as the caller's next step;
-  do not start that loop from this skill
+- when the current head has neither an independent local review nor a qualifying
+  human review, report not-ready and name skill `ai-skills-pr-review-loop` as the
+  caller's next step; do not start that loop from this skill
 - use `references/merge-gate.md` for the hard gate checklist
 - use `references/post-push-review.md` for the requirement that review must
   exist after the latest push
@@ -31,8 +31,8 @@ merge authority is explicit.
 
 - the current PR head commit and latest push timestamp
 - the latest review submission state after that push
-- the posted independent local agent review, including its `commit_id` and its
-  findings
+- the posted independent local agent review or qualifying human review,
+  including its author, `commit_id`, and findings
 - unresolved review threads or conversations
 - required status checks for the current head commit
 - repository merge permissions and policies
@@ -61,11 +61,11 @@ merge authority is explicit.
    it.
 7. Verify through the platform API that this review is a submitted PR review
    from an independent local review subagent, as defined by skill `ai-skills-pr-review-loop`,
-   that its author qualifies, and that its `commit_id` equals the current head
-   commit. If it is missing, stop with a not-ready decision. Reject self-review,
-   plain PR comments, thread replies, and unposted session claims as
-   merge-readiness proof. Apply the author and human-review conditions in
-   `references/post-push-review.md`.
+   or from a qualifying human reviewer, that its author qualifies, and that its
+   `commit_id` equals the current head commit. If neither review exists, stop
+   with a not-ready decision. Reject self-review, plain PR comments, thread
+   replies, and unposted session claims as merge-readiness proof. Apply the
+   author and human-review conditions in `references/post-push-review.md`.
 8. Verify that all required checks are green for the current head commit.
 9. Verify that no required review conversations remain unresolved.
 10. Verify that the merge method respects repository policy and never requires a

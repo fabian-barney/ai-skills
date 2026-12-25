@@ -6,6 +6,7 @@ Track each active PR with at least these fields:
 - `current-head-oid`
 - `review-signal-state`
 - `review-round`
+- `valid-finding-rounds`
 - `last-review-started-at`
 - `last-review-submitted-at`
 - `last-reviewed-head-oid`
@@ -38,13 +39,18 @@ resolved. Do not start another reviewer on later queue passes before that.
 
 A review tied to an older head never satisfies `current-head-oid`. When a
 session resumes and no reviewer is known to be running, derive the state from
-the reviews posted on the PR. Check their author first: on public repositories
+the complete, paginated list of reviews posted on the PR. Check their author first: on public repositories
 anyone can post a review that imitates the expected body.
 
-Count `review-round` per PR and increase it for every posted review.
+Count `review-round` per PR and increase it for every posted review. Increase
+`valid-finding-rounds` only for rounds with at least one valid finding; it is
+the counter for the 5-round limit. Reset it to 0 after a round without valid
+findings and when the user decides to continue the loop.
 
 Define `low-confidence-findings-audit-status` as exactly one of:
 
+- `pending`: no review is posted for `current-head-oid` yet, or its findings are
+  not triaged yet; this value never passes the gate
 - `completed`: the review for `current-head-oid` contained low-confidence or
   non-thread findings, and each was triaged before the PR was treated as clean
 - `not-applicable`: the review for `current-head-oid` contained none

@@ -83,8 +83,14 @@ Return:
 ## Posting The Review
 
 Post every finding the reviewer returned, before classifying any of them. Do
-not drop, merge, or soften findings. Redact secret values. Post a review for a
-clean round as well.
+not drop, merge, or soften findings. Post a review for a clean round as well.
+
+Only two things are withheld from the posted text:
+
+- secret values, which are redacted
+- on public repositories, the details of an exploitable vulnerability that
+  already exists in released code; post a neutral placeholder that keeps the
+  finding count correct, and report the details privately to the user
 
 Post one review per round with event `COMMENT`. GitHub does not let PR authors
 approve or request changes on their own PR. Findings on a line of the diff
@@ -121,14 +127,14 @@ become inline comments. All other findings go into the review body.
    ```sh
    gh api "repos/<OWNER>/<REPO>/pulls/<NUMBER>/reviews/<REVIEW_ID>" \
      --jq '{state, commit_id, submitted_at, author: .user.login}'
-   gh pr view <NUMBER> --json headRefOid --jq .headRefOid
+   gh pr view <NUMBER> --repo <OWNER>/<REPO> --json headRefOid --jq .headRefOid
    ```
 
    If the head changed in the meantime, set the new head to `review-required`.
 
 If GitHub rejects an inline location, move that finding to the review body. If
-submission fails for another reason, first list the existing reviews to rule
-out a duplicate, then retry once. If the retry fails, set the head to
-`review-blocked`.
+submission fails for another reason, first read the complete, paginated list
+of existing reviews to rule out a duplicate, then retry once. If the retry
+fails, set the head to `review-blocked`.
 
 Never present this review as a human review or as an approval.

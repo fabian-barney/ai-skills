@@ -12,5 +12,5 @@
   current head, `review-running`, checks still running, loop moved on to the
   next item
 - `#74` skill `ai-skills-bootstrap-ci-pipeline`: the harness cannot start an
-  independent subagent, `review-blocked`, not merge-ready, no self-review used
-  as a substitute, needs a user decision
+  independent subagent, `review-blocked`, audit `pending`, not merge-ready, no
+  self-review used as a substitute, needs a user decision

@@ -23,11 +23,17 @@ Accept only these reviews as evidence:
   is `APPROVED`, or `COMMENTED` with a review summary in the body
 
 Always check the review author through the platform API. On public repositories
-anyone can submit a review with any text.
+anyone can submit a review with any text. Read the complete review list, because
+the API returns only the oldest 30 entries by default:
+
+```sh
+gh api --paginate "repos/<OWNER>/<REPO>/pulls/<NUMBER>/reviews?per_page=100"
+```
 
 GitHub also lists inline comments and thread replies as `COMMENTED` reviews.
-Entries with an empty body are not review evidence. `CHANGES_REQUESTED`,
-`DISMISSED`, and `PENDING` reviews never satisfy the gate.
+`COMMENTED` entries with an empty body are not review evidence. An `APPROVED`
+review needs no body. `CHANGES_REQUESTED`, `DISMISSED`, and `PENDING` reviews
+never satisfy the gate.
 
 An undismissed `CHANGES_REQUESTED` review from an account with write access
 blocks the merge until that reviewer approves or the review is dismissed.
