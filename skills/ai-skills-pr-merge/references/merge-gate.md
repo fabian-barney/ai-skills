@@ -6,7 +6,8 @@ Treat the PR as merge-ready only when all of the following are true:
 - that review is a submitted PR review from an independent local subagent, its
   `commit_id` equals the current head commit, and it is not a self-review, a
   thread reply, or a plain PR comment
-- that review was posted by the account that runs the review loop or by another
+- that review was posted by the account that runs the review loop, as defined in
+  `post-push-review.md` in this skill's `references` directory, or by another
   account the user explicitly trusts for it
 - that review names the PR's current base branch
 - every finding from that review, from earlier independent local reviews by a

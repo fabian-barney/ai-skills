@@ -25,6 +25,11 @@ of these must be true:
   current head commit as a Markdown code span
 - it names the PR's current base branch
 
+The account that runs the review loop is the one currently authenticated for
+`gh`, as shown by `gh api user --jq .login`. Never infer it from the review
+itself. Every other account needs explicit trust from the user; when a review
+fails only this condition, name its author in the not-ready decision.
+
 Human reviews are welcome in addition, but they do not replace this review.
 Their findings must be handled, and they can block the merge.
 

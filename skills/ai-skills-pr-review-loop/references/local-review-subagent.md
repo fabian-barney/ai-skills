@@ -26,10 +26,11 @@ not fall back to self-review.
 - skill `ai-skills-pr-review-write` as the finding contract
 - a dedicated detached worktree or clone at the head commit, or instructions to
   read files only through `git show <HEAD_OID>:<path>`
-- whether the reviewer may run code from the PR head: `allowed` only when the PR
-  author and every commit author are trusted, meaning that they have write access
-  or the user explicitly trusts them, or in a sandbox without credentials;
-  otherwise `forbidden`
+- whether the reviewer may run code from the PR head: `allowed` only in a sandbox
+  without credentials, or when the head branch is in the base repository or in a
+  repository whose owner the user explicitly trusts, and the PR author has write
+  access or is explicitly trusted; otherwise `forbidden`. Commit author metadata
+  is never proof of trust, because the committer chooses it
 
 Never point the reviewer at a checkout that anyone may change while the review
 runs. Remove a dedicated worktree after the round.
