@@ -79,13 +79,14 @@ after an independent local review subagent has reviewed the latest push.
    `review-running` and continue with the next item without starting another
    reviewer.
 8. If the head is `review-blocked` and its blocker is unresolved, report it and
-   continue with the next item. If the head has no accepted review, no running
-   reviewer, and no unresolved blocker, treat the head as `review-required`. If
-   `valid-finding-rounds` has reached 5 and no later decision to continue is
-   recorded, ask the user instead of starting a reviewer. Otherwise start one
-   new, independent review subagent with fresh context by following
-   `references/local-review-subagent.md`, then move on to the next item without
-   blocking.
+   continue with the next item. If the blocker is resolved and only the posting
+   had failed, post the kept result as in step 9. If the head has no accepted
+   review, no running reviewer, and no unresolved blocker, treat the head as
+   `review-required`. If `valid-finding-rounds` has reached 5 and no later
+   decision to continue is recorded, ask the user instead of starting a reviewer.
+   Otherwise start one new, independent review subagent with fresh context by
+   following `references/local-review-subagent.md`, then move on to the next item
+   without blocking.
 9. When the reviewer returns, confirm that `headRefOid` and the base branch still
    match what was reviewed. Discard the result and return to step 5 when either
    differs. Otherwise post the complete result as one GitHub review pinned to
@@ -96,10 +97,10 @@ after an independent local review subagent has reviewed the latest push.
    the head as `review-blocked`, report the blocker, and never substitute
    self-review.
 11. When the review is posted, audit the low-confidence and non-thread findings
-   from it, from earlier loop reviews, and from human reviews by accounts with
-   write access, as long as they have no recorded outcome. Record whether the
-   audit is `completed` or `not-applicable`. If checks are still running, keep
-   the PR active and continue with the next item.
+   from it, from earlier loop reviews, and from human reviews and PR conversation
+   comments by accounts with write access, as long as they have no recorded
+   outcome. Record whether the audit is `completed` or `not-applicable`. If
+   checks are still running, keep the PR active and continue with the next item.
 12. For thread-backed findings, apply skill `ai-skills-pr-review` and skill `ai-skills-pr-review-respond`
     to classify handled findings as valid or invalid, reply to every handled
     thread, fix every valid finding, and resolve all handled threads before the
@@ -137,7 +138,7 @@ after an independent local review subagent has reviewed the latest push.
 - low-confidence finding audit status for the current head:
   `pending`, `completed`, or `not-applicable`
 - untriaged findings that any account outside the triage rule wrote only in a
-  review body, listed for the user
+  review body or a PR conversation comment, listed for the user
 - captured session preferences or explicit note that the loop was skipped
 - handled review threads with explicit valid or invalid classification,
   required replies, and final resolution

@@ -34,6 +34,13 @@ the API returns only the oldest 30 entries by default:
 gh api --paginate "repos/<OWNER>/<REPO>/pulls/<NUMBER>/reviews?per_page=100"
 ```
 
+PR conversation comments are not part of that list. Read them separately to find
+human findings and recorded outcomes:
+
+```sh
+gh api --paginate "repos/<OWNER>/<REPO>/issues/<NUMBER>/comments?per_page=100"
+```
+
 GitHub also lists inline comments and thread replies as `COMMENTED` reviews with
 an empty body. They are not review evidence.
 

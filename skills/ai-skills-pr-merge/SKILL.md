@@ -33,7 +33,7 @@ merge authority is explicit.
 - the submitted reviews and the commit each one covers
 - the posted independent local agent review, including its author, `commit_id`,
   base branch, and findings
-- human reviews on the PR, whichever commit they cover
+- human reviews and conversation comments on the PR, whichever commit they cover
 - thread replies and PR comments that record the classification and outcome of
   findings, including their authors
 - unresolved review threads or conversations
@@ -72,14 +72,14 @@ merge authority is explicit.
 8. Verify that all required checks are green for the current head commit.
 9. Verify that no required review conversations remain unresolved, and that
    every finding from the independent local reviews by trusted accounts and from
-   human reviews by accounts with write access, whichever commit they cover and
-   including findings only in a review body, has a recorded classification and
-   outcome from an account that `references/merge-gate.md` accepts. A missing
-   classification blocks the merge.
+   human reviews and PR conversation comments by accounts with write access,
+   whichever commit they cover and including findings only in a review body, has
+   a recorded classification and outcome from an account that
+   `references/merge-gate.md` accepts. A missing classification blocks the merge.
 10. Verify that the merge method respects repository policy and never requires a
    force, admin-bypass, or skipped required gate.
 11. Merge only when every gate in `references/merge-gate.md` is satisfied in the
-   same evaluation round.
+   same evaluation round, and pin the merge to the head commit that was evaluated.
 12. Use `examples/merge-decision.md` when a concrete decision summary helps.
 
 # Outputs
@@ -89,7 +89,7 @@ merge authority is explicit.
 - a concrete list of blocking gate failures when merge is not yet allowed
 - explicit merge-authority evidence when the decision is merge-ready
 - untriaged findings that any account outside the triage rule wrote only in a
-  review body, listed for the user
+  review body or a PR conversation comment, listed for the user
 
 # Guardrails
 
@@ -103,6 +103,7 @@ merge authority is explicit.
   the specific merge instruction and explicitly confirms repository owner
   authorization for the self-merge exception in the current session
 - do not merge while review conversations remain unresolved
+- do not merge a head commit other than the one that passed the gate
 - do not merge with failing or missing required checks
 - do not force, admin-bypass, or otherwise bypass a merge gate
 - do not merge before the PR body links the main issue

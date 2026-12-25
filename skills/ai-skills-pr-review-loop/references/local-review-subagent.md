@@ -156,6 +156,7 @@ become inline comments. All other findings go into the review body.
 If GitHub rejects an inline location, move that finding to the review body. If
 submission fails for another reason, first read the complete, paginated list
 of existing reviews to rule out a duplicate, then retry once. If the retry
-fails, set the head to `review-blocked`.
+fails, set the head to `review-blocked` and keep the payload file. Post it after
+the blocker is resolved, as long as the head and base branch are unchanged.
 
 Never present this review as a human review or as an approval.
