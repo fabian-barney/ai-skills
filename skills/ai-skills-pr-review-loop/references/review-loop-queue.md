@@ -4,44 +4,36 @@ Use round-robin progression across active PRs:
 
 1. inspect the next item
 2. push fixes if needed
-3. classify the current head as `review-submitted`,
-   `review-request-pending`, `awaiting-automatic-review-signal`, or
-   `manual-review-request-eligible`
-4. request fresh automated review only when the current head is
-   `manual-review-request-eligible`
-5. skip items with running checks, active review generation, or a visible
-   pending request for the current head
+3. classify the current head as `review-required`, `review-running`,
+   `review-submitted`, or `review-blocked`
+4. start one independent review subagent only when the current head is
+   `review-required`
+5. skip items with running checks or a running reviewer for the current head
 6. continue with the next item instead of waiting
 
 This keeps multiple PRs moving in parallel while preserving the rule that each
-push needs its own fresh review state before merge.
+push needs its own fresh review before merge.
 
-Treat `awaiting-automatic-review-signal` and `review-request-pending` as
-operational queue states, not as instructions to block. Revisit those PRs on
-later passes while progressing other items.
+Treat `review-running` as an operational queue state, not as an instruction to
+block. Revisit those PRs on later passes. When no other item can progress,
+wait for the harness to report the reviewer's completion instead of polling.
 
-Treat the 5-minute minimum from `last-push-at` as a trigger-eligibility rule,
-not as a fixed wait timer for merge or review completion. Do not merge because
-an arbitrary wait elapsed; merge only from explicit review/check/thread state.
+Every push sets the PR back to `review-required`. Let a reviewer that is still
+running for an older head finish or stop it, but never use its result.
 
-For strict GitHub Copilot review loops, after every fix push first inspect the
-current head state described in `copilot-review-trigger.md` under this skill's
-`references` directory. Use the approved `gh pr view <PR_NUMBER> --json id
---jq .id` plus `gh api graphql` flow only when the current head is
-`manual-review-request-eligible`. Do not use PR comments or `@copilot`
-mentions as the trigger.
+Follow `local-review-subagent.md` in this skill's `references` directory for
+starting the reviewer and posting its result. Do not start a second reviewer
+for a head that is already `review-running` or `review-submitted`.
 
-Once a fresh submitted review exists for the current head, inspect any
-platform-exposed suppressed, hidden, or low-confidence automated findings
-before treating the round as clean. This is an audit obligation attached to the
-latest reviewed head, not a new queue state. Record the outcome as
-`completed`, `not-applicable`, or `unavailable`.
+Once the review for the current head is posted, triage its low-confidence and
+non-thread findings before treating the round as clean. This is an audit
+obligation attached to the latest reviewed head, not a new queue state. Record
+the outcome as `completed` or `not-applicable`.
 
-Do not send a second explicit manual request for the same head while a pending
-request remains visible. If a `ReviewRequestRemovedEvent` appears for the
-current head before a submitted review arrives, the PR can become
-`manual-review-request-eligible` again on a later pass.
+A round without valid findings ends the loop for that PR. After 5 rounds that
+each still produced valid findings, stop the loop for that PR and ask the user
+how to proceed.
 
 If a PR cannot proceed because of missing permissions, missing branch updates,
-or missing review infrastructure, keep it in the queue with an explicit blocker
-instead of silently dropping it.
+or `review-blocked`, keep it in the queue with an explicit blocker instead of
+silently dropping it.

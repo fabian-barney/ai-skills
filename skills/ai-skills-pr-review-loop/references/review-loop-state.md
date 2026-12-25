@@ -4,62 +4,53 @@ Track each active PR with at least these fields:
 
 - `last-push-at`
 - `current-head-oid`
-- `last-review-submitted-at`
-- `last-review-requested-at`
-- `last-review-requested-head-oid`
 - `review-signal-state`
-- `review-in-progress-after-last-push`
+- `review-round`
+- `last-review-started-at`
+- `last-review-submitted-at`
+- `last-reviewed-head-oid`
+- `last-review-id`
 - `open-review-threads`
 - `new-valid-findings`
-- `suppressed-findings-audit-status`
+- `low-confidence-findings-audit-status`
 - `required-checks-green`
 - `issue-link-present`
 - `pr-scope-focused`
 - `review-readiness-gate-passed`
 
-Define `review-signal-state` as exactly one of:
-
 Treat `current-head-oid` as the current PR `headRefOid`.
 
-- `awaiting-automatic-review-signal`: fewer than 5 minutes have elapsed since
-  `last-push-at`, no submitted automated review is visible for
-  `current-head-oid`, and no pending review request is visible for that head
-- `review-request-pending`: a `ReviewRequestedEvent` is visible after both
-  `last-push-at` and the `PullRequestCommit` timeline item for
-  `current-head-oid`, no newer `ReviewRequestRemovedEvent` cancels that
-  request, and no submitted automated review is visible for that head yet
-- `review-submitted`: a submitted automated review is visible for
-  `current-head-oid` and was submitted after `last-push-at`
-- `manual-review-request-eligible`: at least 5 minutes have elapsed since
-  `last-push-at`, no submitted automated review is visible for
-  `current-head-oid`, and no pending review request is visible for that head
+Define `review-signal-state` as exactly one of:
 
-Use `last-review-requested-at` and `last-review-requested-head-oid` to record
-the most recent explicit manual review request issued by the loop so duplicate
-same-head triggers are prevented. A review request or review tied to an older
-head, or predating `last-push-at`, never satisfies `current-head-oid`.
+- `review-required`: no independent local review is posted for
+  `current-head-oid` and no reviewer is running for it
+- `review-running`: an independent review subagent was started for
+  `current-head-oid` and its result is not posted yet
+- `review-submitted`: the result of an independent review subagent is posted
+  as a GitHub review whose `commit_id` equals `current-head-oid`
+- `review-blocked`: the harness cannot start an independent subagent, or the
+  reviewer or the posting failed again after one retry
 
-Define `suppressed-findings-audit-status` as exactly one of:
+A review tied to an older head never satisfies `current-head-oid`. When a
+session resumes and no reviewer is known to be running, derive the state from
+the reviews posted on the PR.
 
-- `completed`: the inspected platform surface exposed suppressed, hidden, or
-  low-confidence automated findings for `current-head-oid`, and each exposed
-  item was triaged before the PR was treated as clean
-- `not-applicable`: the inspected platform surface exposed no suppressed,
-  hidden, or low-confidence automated findings for `current-head-oid`
-- `unavailable`: the platform surface used by the loop does not expose that
-  class of finding for `current-head-oid`
+Count `review-round` per PR and increase it for every posted review.
+
+Define `low-confidence-findings-audit-status` as exactly one of:
+
+- `completed`: the review for `current-head-oid` contained low-confidence or
+  non-thread findings, and each was triaged before the PR was treated as clean
+- `not-applicable`: the review for `current-head-oid` contained none
 
 The review-readiness gate passes only when all of these are true in the same
 evaluation round:
 
 - `review-signal-state` is `review-submitted`
-- a review was submitted after the latest push
-- the submitted review covers `current-head-oid`
-- no review is still running for the latest push
+- `last-reviewed-head-oid` equals `current-head-oid`
 - no open review threads remain
-- no new valid findings remain
-- `suppressed-findings-audit-status` is `completed`, `not-applicable`, or
-  `unavailable`
+- the review for `current-head-oid` produced no valid findings
+- `low-confidence-findings-audit-status` is `completed` or `not-applicable`
 - required checks are green
 - the PR body links the main issue with an issue-closing link
 - the PR scope remains focused on the linked issue without unrelated bundled

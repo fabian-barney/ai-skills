@@ -18,8 +18,8 @@ merge authority is explicit.
 - use when deciding whether a PR is merge-ready
 - use when executing a merge in a GitHub-based review workflow
 - use as the merge child skill under skill `ai-skills-pr-review`
-- use skill `ai-skills-pr-review-loop` when strict post-push automated review
-  trigger discipline must be verified before merge
+- use skill `ai-skills-pr-review-loop` when the current head still needs its
+  independent local review before merge
 - use `references/merge-gate.md` for the hard gate checklist
 - use `references/post-push-review.md` for the requirement that review must
   exist after the latest push
@@ -30,9 +30,8 @@ merge authority is explicit.
 
 - the current PR head commit and latest push timestamp
 - the latest review submission state after that push
-- when strict post-push automated review is required, evidence that the latest
-  head review came from the approved platform or API trigger flow rather than
-  ad-hoc PR comments
+- the posted independent local agent review, including its `commit_id` and its
+  findings
 - unresolved review threads or conversations
 - required status checks for the current head commit
 - repository merge permissions and policies
@@ -59,11 +58,11 @@ merge authority is explicit.
    `Closes #<id>`.
 6. Verify that a completed review exists after the latest push, not only before
    it.
-7. If the repository requires strict post-push automated review discipline,
-   reject PR comments, `@copilot` mentions, or similar ad-hoc trigger evidence
-   as merge-readiness proof. Require platform or API evidence showing that the
-   latest head review came from the approved trigger flow, using skill `ai-skills-pr-review-loop`
-   only as the verification procedure when needed.
+7. Verify through the platform API that this review is a submitted PR review
+   from an independent local review subagent, as defined by skill `ai-skills-pr-review-loop`,
+   and that its `commit_id` equals the current head commit. Reject self-review,
+   plain PR comments, and unposted session claims as merge-readiness proof. A
+   submitted human review of the current head also satisfies this step.
 8. Verify that all required checks are green for the current head commit.
 9. Verify that no required review conversations remain unresolved.
 10. Verify that the merge method respects repository policy and never requires a
@@ -82,9 +81,10 @@ merge authority is explicit.
 # Guardrails
 
 - do not merge without a review pass after the latest push
-- do not treat PR comments, `@copilot` mentions, or other ad-hoc trigger
-  artifacts as sufficient merge evidence when the repository expects a proper
-  automated review trigger flow
+- do not treat self-review, plain PR comments, or unposted session claims as
+  sufficient review evidence
+- do not treat an unavailable or blocked reviewer as an implicit pass
+- do not treat the local agent review as merge authority or as an approval
 - do not merge without explicit user merge instruction
 - do not merge a PR you created or substantially authored unless the user gives
   the specific merge instruction and explicitly confirms repository owner
@@ -102,9 +102,8 @@ merge authority is explicit.
   confirmation
 - the PR body links the main issue
 - the latest push is covered by a completed review pass
-- when strict post-push automated review discipline is required, the latest
-  head review evidence comes from the approved trigger flow rather than a PR
-  comment convention
+- the review evidence is a submitted PR review from an independent local
+  subagent or a human reviewer, with a `commit_id` equal to the current head
 - required checks are green on the current head
 - review threads are resolved according to repository policy
 - the merge decision is explicit and auditable

@@ -3,9 +3,10 @@
 Treat the PR as merge-ready only when all of the following are true:
 
 - a completed review exists after the latest push
-- when strict post-push automated review discipline is required, the latest
-  head review came from the approved platform or API trigger flow rather than
-  PR comments or `@copilot` mentions
+- that review is a submitted PR review from an independent local subagent or a
+  human reviewer, its `commit_id` equals the current head commit, and it is not
+  a self-review or a plain PR comment
+- no valid finding from that review remains unfixed
 - no required review threads or conversations remain unresolved
 - all required checks are green on the current head commit
 - protected-branch discipline is satisfied by a feature branch and PR

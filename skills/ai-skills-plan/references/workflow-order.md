@@ -17,6 +17,6 @@ Implementation work should follow a stable execution order:
 This keeps the scope aligned to one concern and prevents implementation from
 starting without an actionable plan.
 
-Plans that include PR review-loop work should name the approved review trigger
-workflow or defer to skill `ai-skills-pr-review-loop`; they should not propose
-PR comments such as `@copilot review`.
+Plans that include PR review-loop work should defer to the independent local
+review subagent flow of skill `ai-skills-pr-review-loop`; they should not
+propose hosted review bots, comment-based review triggers, or self-review.
