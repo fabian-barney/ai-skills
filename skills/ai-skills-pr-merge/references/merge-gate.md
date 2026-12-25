@@ -30,3 +30,7 @@ Treat the PR as merge-ready only when all of the following are true:
 - the merge does not require force, admin-bypass, or skipped required gates
 
 If any item is false or unknown, do not merge.
+
+Findings that accounts without write access wrote only in a review body do not
+block the merge, but list them in the merge decision so that the user can decide
+on them.

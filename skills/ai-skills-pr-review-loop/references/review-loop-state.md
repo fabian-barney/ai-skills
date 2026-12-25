@@ -81,6 +81,9 @@ it covers. Check that access with
 only `write` and `admin` count, and `author_association` does not prove it. A new
 review sets the status back to `pending`.
 
+Findings that any other account wrote only in a review body do not block the
+gate, but list them in the loop status so that the user can decide on them.
+
 The review-readiness gate passes only when all of these are true in the same
 evaluation round:
 

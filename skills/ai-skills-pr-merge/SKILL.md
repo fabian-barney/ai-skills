@@ -86,6 +86,8 @@ merge authority is explicit.
 - a merged PR when policy, permission, and all gates allow it
 - a concrete list of blocking gate failures when merge is not yet allowed
 - explicit merge-authority evidence when the decision is merge-ready
+- untriaged findings that accounts without write access wrote only in a review
+  body, listed for the user
 
 # Guardrails
 

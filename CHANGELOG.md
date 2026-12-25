@@ -10,7 +10,7 @@
   local agent harness. Each round posts its findings as a PR review pinned to the reviewed head commit.
 - **Breaking:** `ai-skills-pr-merge` now always requires a posted independent local agent review of the current head.
   Human reviews and hosted review bots alone no longer satisfy the merge gate, and neither do self-review or plain PR
-  comments. Human findings must still be handled, and an outstanding `CHANGES_REQUESTED` review blocks the merge.
+  comments. Findings and `CHANGES_REQUESTED` reviews from people with write access must be handled before the merge.
 - Aligned `ai-skills-plan` with the local review flow.
 - Clarified in `ai-skills-pr-review-respond` that real issues outside the current scope are recorded as follow-ups.
 
