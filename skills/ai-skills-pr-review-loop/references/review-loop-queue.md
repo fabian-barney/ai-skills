@@ -32,8 +32,9 @@ the outcome as `completed` or `not-applicable`; until then it is `pending`.
 
 A round ends the loop for that PR when it has no valid findings, or when every
 valid finding was fixed without changing the head, such as in the PR
-description. When `valid-finding-rounds` reaches 5, stop the loop for that PR
-and ask the user how to proceed.
+description. When the head changed and another round is needed, but
+`valid-finding-rounds` has reached 5, stop the loop for that PR and ask the user
+how to proceed.
 
 If a PR cannot proceed because of missing permissions, missing branch updates,
 or `review-blocked`, keep it in the queue with an explicit blocker instead of

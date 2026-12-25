@@ -84,8 +84,9 @@ after an independent local review subagent has reviewed the latest push.
    Start one new, independent review subagent with fresh context by following
    `references/local-review-subagent.md`, record `last-review-started-at`, then
    move on to the next item without blocking.
-9. When the reviewer returns, confirm that `headRefOid` still equals the
-   reviewed commit. Discard the result and return to step 5 when it does not.
+9. When the reviewer returns, confirm that `headRefOid` and the base branch still
+   match what was reviewed. Discard the result and return to step 5 when either
+   differs.
    Otherwise post the complete result as one GitHub review pinned to that
    commit before classifying any finding. Withhold only what
    `references/local-review-subagent.md` requires, such as secret values.
@@ -103,10 +104,14 @@ after an independent local review subagent has reviewed the latest push.
     invalid, fix every valid finding, and record each outcome in one PR
     comment. When a finding repeats one already shown to be invalid, reply with
     a pointer to the earlier rationale after confirming that it still holds.
+    Classify a real defect that the PR neither introduces nor worsens as invalid
+    for the current scope. Say that it is real but out of scope, and record it as
+    a follow-up issue. Report a withheld vulnerability privately to the user
+    instead of opening a public issue.
 13. If fixes were pushed, restart the same post-push review cycle for that PR
    with a new reviewer instead of treating earlier review results as
-   sufficient. When `valid-finding-rounds` reaches 5, stop the loop for that PR
-   and ask the user how to proceed.
+   sufficient. When another round is needed but `valid-finding-rounds` has
+   reached 5, stop the loop for that PR and ask the user how to proceed.
 14. If no push was needed, verify the PR remains focused on the linked issue
    and the PR body contains the issue-closing link, then evaluate the
    review-readiness gate from `references/review-loop-state.md`.

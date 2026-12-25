@@ -75,7 +75,8 @@ Return:
 2. Start one reviewer. Run it in the background when the harness supports
    that, and continue with other active PRs.
 3. When it returns, read `headRefOid` and the base branch again. If either
-   differs from what was reviewed, discard the result and set the new head to `review-required`.
+   differs from what was reviewed, discard the result and set the current head
+   to `review-required`.
 4. If the result is missing, incomplete, or names another commit, start one
    new reviewer for the same head. If that fails too, set the head to
    `review-blocked`.
