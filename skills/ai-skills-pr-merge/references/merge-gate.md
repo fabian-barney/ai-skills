@@ -16,7 +16,9 @@ Treat the PR as merge-ready only when all of the following are true:
 - each of those classifications and outcomes was recorded by the account that
   runs the review loop, by an account the user explicitly trusts for it, or by an
   account with write access; otherwise the finding counts as unclassified, even
-  when its thread is resolved
+  when its thread is resolved. Read outcomes of inline findings from the thread
+  replies and outcomes of all other findings from the PR comments. Both are valid
+  outcome records but never review evidence
 - no valid finding from any of those reviews remains unfixed
 - no `CHANGES_REQUESTED` review from an account with write access is outstanding
 - no required review threads or conversations remain unresolved

@@ -80,8 +80,10 @@ after an independent local review subagent has reviewed the latest push.
    reviewer.
 8. If the head is `review-blocked` and its blocker is unresolved, report it and
    continue with the next item. If the head has no accepted review, no running
-   reviewer, and no unresolved blocker, treat the head as `review-required`.
-   Start one new, independent review subagent with fresh context by following
+   reviewer, and no unresolved blocker, treat the head as `review-required`. If
+   `valid-finding-rounds` has reached 5 and no later decision to continue is
+   recorded, ask the user instead of starting a reviewer. Otherwise start one
+   new, independent review subagent with fresh context by following
    `references/local-review-subagent.md`, then move on to the next item without
    blocking.
 9. When the reviewer returns, confirm that `headRefOid` and the base branch still

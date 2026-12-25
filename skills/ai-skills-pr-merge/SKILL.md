@@ -34,6 +34,8 @@ merge authority is explicit.
 - the posted independent local agent review, including its author, `commit_id`,
   base branch, and findings
 - human reviews on the PR, whichever commit they cover
+- thread replies and PR comments that record the classification and outcome of
+  findings, including their authors
 - unresolved review threads or conversations
 - required status checks for the current head commit
 - repository merge permissions and policies
