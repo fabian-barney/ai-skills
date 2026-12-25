@@ -14,15 +14,17 @@ After each push:
 - treat a missing or blocked reviewer as a blocked merge state, not as a reason
   for self-review
 
-Accept only these reviews as evidence:
+Accept only an independent local agent review as evidence. All of these must be
+true:
 
-- independent local agent review: its author is the account that runs the review
-  loop or another account the user explicitly trusts for it, and the body starts
-  with `Independent local agent review of`, followed by the current head commit
-  as a Markdown code span, and names the PR's current base branch
-- human review: its author is a non-bot account with write access to the
-  repository and is neither the PR author nor the acting account, and its state
-  is `APPROVED`, or `COMMENTED` with a review summary in the body
+- its author is the account that runs the review loop or another account the user
+  explicitly trusts for it
+- its body starts with `Independent local agent review of`, followed by the
+  current head commit as a Markdown code span
+- it names the PR's current base branch
+
+Human reviews are welcome in addition, but they do not replace this review.
+Their findings must be handled, and they can block the merge.
 
 Always check the review author through the platform API. On public repositories
 anyone can submit a review with any text. Read the complete review list, because
@@ -32,12 +34,16 @@ the API returns only the oldest 30 entries by default:
 gh api --paginate "repos/<OWNER>/<REPO>/pulls/<NUMBER>/reviews?per_page=100"
 ```
 
-GitHub also lists inline comments and thread replies as `COMMENTED` reviews.
-`COMMENTED` entries with an empty body are not review evidence. An `APPROVED`
-review needs no body. `CHANGES_REQUESTED`, `DISMISSED`, and `PENDING` reviews
-never satisfy the gate.
+GitHub also lists inline comments and thread replies as `COMMENTED` reviews with
+an empty body. They are not review evidence.
 
 An undismissed `CHANGES_REQUESTED` review from an account with write access
-blocks the merge until that reviewer approves or the review is dismissed.
+blocks the merge until that reviewer approves or the review is dismissed. Check
+the permission, because `author_association` does not prove write access. Only
+`write` and `admin` count:
+
+```sh
+gh api "repos/<OWNER>/<REPO>/collaborators/<LOGIN>/permission" --jq .permission
+```
 
 Passing CI alone is never enough to merge.

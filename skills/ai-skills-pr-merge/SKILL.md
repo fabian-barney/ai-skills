@@ -18,9 +18,9 @@ merge authority is explicit.
 - use when deciding whether a PR is merge-ready
 - use when executing a merge in a GitHub-based review workflow
 - use as the merge child skill under skill `ai-skills-pr-review`
-- when the current head has neither an independent local review nor a qualifying
-  human review, report not-ready and name skill `ai-skills-pr-review-loop` as the
-  caller's next step; do not start that loop from this skill
+- when the current head has no independent local review, report not-ready and
+  name skill `ai-skills-pr-review-loop` as the caller's next step; do not start
+  that loop from this skill
 - use `references/merge-gate.md` for the hard gate checklist
 - use `references/post-push-review.md` for the requirement that a review
   must cover the current head commit
@@ -31,8 +31,9 @@ merge authority is explicit.
 
 - the current PR head commit
 - the submitted reviews and the commit each one covers
-- the posted independent local agent review or qualifying human review,
-  including its author, `commit_id`, and findings
+- the posted independent local agent review, including its author, `commit_id`,
+  base branch, and findings
+- human reviews of the current head commit
 - unresolved review threads or conversations
 - required status checks for the current head commit
 - repository merge permissions and policies
@@ -61,16 +62,17 @@ merge authority is explicit.
    earlier one.
 7. Verify through the platform API that this review is a submitted PR review
    from an independent local review subagent, as defined by skill `ai-skills-pr-review-loop`,
-   or from a qualifying human reviewer, that its author qualifies, and that its
-   `commit_id` equals the current head commit. If neither review exists, stop
+   that its author is trusted for it, that its `commit_id` equals the current
+   head commit, and that it names the current base branch. If it is missing, stop
    with a not-ready decision. Reject self-review, plain PR comments, thread
    replies, and unposted session claims as merge-readiness proof. Apply the
-   author and human-review conditions in `references/post-push-review.md`.
+   evidence conditions in `references/post-push-review.md`.
 8. Verify that all required checks are green for the current head commit.
 9. Verify that no required review conversations remain unresolved, and that
-   every finding from every qualifying review of the current head, including
-   findings only in a review body, has a recorded classification and outcome. A missing classification blocks the
-   merge.
+   every finding from the independent review and from human reviews of the
+   current head by accounts with write access, including findings only in a
+   review body, has a recorded classification and outcome. A missing
+   classification blocks the merge.
 10. Verify that the merge method respects repository policy and never requires a
    force, admin-bypass, or skipped required gate.
 11. Merge only when every gate in `references/merge-gate.md` is satisfied in the
@@ -109,10 +111,10 @@ merge authority is explicit.
 - the PR body links the main issue
 - the current head commit is covered by a completed review pass
 - the review evidence is a submitted PR review from an independent local
-  subagent or a qualifying human reviewer, with a `commit_id` equal to the
-  current head
+  subagent, posted by a trusted account, with a `commit_id` equal to the current
+  head and the current base branch
 - required checks are green on the current head
 - review threads are resolved according to repository policy
-- every finding from every qualifying review of the current head has a recorded
+- every finding from the reviews named in the merge gate has a recorded
   classification and outcome
 - the merge decision is explicit and auditable

@@ -83,6 +83,8 @@ that stops completion.
 - bounded fixes and regression evidence for every valid finding
 - concise replies on every handled review thread
 - resolved handled review threads
+- a linked follow-up issue, or a private report to the user where required, for
+  every real issue outside the current scope
 - checks run and explicit verification gaps for each addressed finding or
   response batch
 - explicit blocked precondition reasons when evidence or closure authority is
@@ -110,6 +112,8 @@ that stops completion.
 - higher-priority findings were triaged in the documented priority order
 - every valid finding has a fix with regression evidence or proof of behavior
 - invalid findings have a factual rationale
+- every real issue outside the current scope has a linked follow-up issue or was
+  reported privately to the user where required
 - every handled thread has a reply and is resolved
 - any blocked precondition is explicit instead of being modeled as a handled
   finding state

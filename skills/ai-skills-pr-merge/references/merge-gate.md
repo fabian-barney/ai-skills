@@ -3,14 +3,15 @@
 Treat the PR as merge-ready only when all of the following are true:
 
 - a completed review of the current head commit exists
-- that review is a submitted PR review from an independent local subagent or a
-  qualifying human reviewer, its `commit_id` equals the current head commit, and
-  it is not a self-review, a thread reply, or a plain PR comment
-- the author of that review was checked and qualifies
-- that review names the PR's current base branch, when it is a local agent review
-- every finding from every qualifying review of the current head commit,
-  including findings only in a review body, is classified as valid or invalid
-  with a recorded outcome
+- that review is a submitted PR review from an independent local subagent, its
+  `commit_id` equals the current head commit, and it is not a self-review, a
+  thread reply, or a plain PR comment
+- that review was posted by the account that runs the review loop or by another
+  account the user explicitly trusts for it
+- that review names the PR's current base branch
+- every finding from that review and from every human review of the current head
+  commit by an account with write access, including findings only in a review
+  body, is classified as valid or invalid with a recorded outcome
 - no valid finding from any of those reviews remains unfixed
 - no `CHANGES_REQUESTED` review from an account with write access is outstanding
 - no required review threads or conversations remain unresolved

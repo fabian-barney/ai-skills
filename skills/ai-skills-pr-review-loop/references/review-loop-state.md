@@ -58,8 +58,8 @@ a PR comment that names the last completed round.
 When a session resumes, restore `review-round` from the `Round` line of the
 latest loop review. Recount `valid-finding-rounds` from the classifications in
 the thread replies and outcome comments, but only for rounds after the latest
-reset: a recorded decision to continue or a round without valid findings. If the count stays
-unclear, ask the user before starting another round.
+reset: a recorded decision to continue or a round without valid findings. If the
+count stays unclear, ask the user before starting another round.
 
 Every push resets `low-confidence-findings-audit-status` to `pending`. Define it
 as exactly one of:
@@ -71,8 +71,10 @@ as exactly one of:
 - `not-applicable`: the reviews of `current-head-oid` contained none
 
 The reviews of `current-head-oid` are the loop's own review and every human
-review of that head by an account with write access. A new review of the head
-sets the status back to `pending`.
+review of that head by an account with write access. Check that access with
+`gh api "repos/<OWNER>/<REPO>/collaborators/<LOGIN>/permission" --jq .permission`;
+only `write` and `admin` count, and `author_association` does not prove it. A new
+review of the head sets the status back to `pending`.
 
 The review-readiness gate passes only when all of these are true in the same
 evaluation round:
