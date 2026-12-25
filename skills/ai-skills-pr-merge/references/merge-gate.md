@@ -13,6 +13,10 @@ Treat the PR as merge-ready only when all of the following are true:
   trusted account, and from human reviews by accounts with write access,
   whichever commit they cover and including findings only in a review body, is
   classified as valid or invalid with a recorded outcome
+- each of those classifications and outcomes was recorded by the account that
+  runs the review loop, by an account the user explicitly trusts for it, or by an
+  account with write access; otherwise the finding counts as unclassified, even
+  when its thread is resolved
 - no valid finding from any of those reviews remains unfixed
 - no `CHANGES_REQUESTED` review from an account with write access is outstanding
 - no required review threads or conversations remain unresolved

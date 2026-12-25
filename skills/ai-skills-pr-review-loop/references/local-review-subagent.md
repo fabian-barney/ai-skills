@@ -132,16 +132,16 @@ become inline comments. All other findings go into the review body.
      --method POST --input <PAYLOAD_FILE> --jq .id
    ```
 
-3. Verify that the review is submitted and that its `commit_id` equals the
-   current PR head:
+3. Verify that the review is submitted, that its `commit_id` equals the current
+   PR head, and that the base branch is unchanged:
 
    ```sh
    gh api "repos/<OWNER>/<REPO>/pulls/<NUMBER>/reviews/<REVIEW_ID>" \
      --jq '{state, commit_id, submitted_at, author: .user.login}'
-   gh pr view <NUMBER> --repo <OWNER>/<REPO> --json headRefOid --jq .headRefOid
+   gh pr view <NUMBER> --repo <OWNER>/<REPO> --json headRefOid,baseRefName
    ```
 
-   If the head changed in the meantime, set the new head to `review-required`.
+   If either changed in the meantime, set the current head to `review-required`.
 
 If GitHub rejects an inline location, move that finding to the review body. If
 submission fails for another reason, first read the complete, paginated list

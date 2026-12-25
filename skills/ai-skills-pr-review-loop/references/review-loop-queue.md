@@ -18,8 +18,9 @@ Treat `review-running` as an operational queue state, not as an instruction to
 block. Revisit those PRs on later passes. When no other item can progress,
 wait for the harness to report the reviewer's completion instead of polling.
 
-Every push sets the PR back to `review-required`. Let a reviewer that is still
-running for an older head finish or stop it, but never use its result.
+Derive the state again after every push. The new head is `review-required` unless
+an accepted review already covers it. Let a reviewer that is still running for
+an older head finish or stop it, but never use its result.
 
 Follow `local-review-subagent.md` in this skill's `references` directory for
 starting the reviewer and posting its result. Do not start a second reviewer

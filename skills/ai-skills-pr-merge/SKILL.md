@@ -72,7 +72,8 @@ merge authority is explicit.
    every finding from the independent local reviews by trusted accounts and from
    human reviews by accounts with write access, whichever commit they cover and
    including findings only in a review body, has a recorded classification and
-   outcome. A missing classification blocks the merge.
+   outcome from an account that `references/merge-gate.md` accepts. A missing
+   classification blocks the merge.
 10. Verify that the merge method respects repository policy and never requires a
    force, admin-bypass, or skipped required gate.
 11. Merge only when every gate in `references/merge-gate.md` is satisfied in the

@@ -67,9 +67,9 @@ after an independent local review subagent has reviewed the latest push.
    the fields in `references/review-loop-state.md`.
 4. Process active items in round-robin order instead of waiting idly on a
    single PR.
-5. After each push, require a fresh review for that PR head: clear the previous
-   pass assumptions, capture the current `headRefOid`, and inspect required
-   checks, unresolved threads, and posted reviews for that same head.
+5. After each push, derive the state for that PR head again: clear the previous
+   pass assumptions, capture the current `headRefOid` and base branch, and
+   inspect required checks, unresolved threads, and posted reviews.
 6. If a review from an independent local subagent is already posted for
    `headRefOid` by the account that runs this loop, or by another account the
    user explicitly trusts for it, treat the head as `review-submitted` and
@@ -86,9 +86,8 @@ after an independent local review subagent has reviewed the latest push.
    blocking.
 9. When the reviewer returns, confirm that `headRefOid` and the base branch still
    match what was reviewed. Discard the result and return to step 5 when either
-   differs.
-   Otherwise post the complete result as one GitHub review pinned to that
-   commit before classifying any finding. Withhold only what
+   differs. Otherwise post the complete result as one GitHub review pinned to
+   that commit before classifying any finding. Withhold only what
    `references/local-review-subagent.md` requires, such as secret values.
 10. If the harness cannot start an independent subagent, or the reviewer or the
    posting fails again after one retry, treat the head as `review-blocked`,
@@ -166,7 +165,7 @@ after an independent local review subagent has reviewed the latest push.
 - do not merge while review is still running, checks are incomplete, or threads
   remain unresolved
 - do not declare a clean review round while low-confidence or non-thread
-  findings for the latest reviewed head remain untriaged
+  findings from any review to triage remain untriaged
 - do not delete review comments to make threads disappear; resolve handled
   threads and preserve the history
 - do not pretend a non-thread finding was replied to or resolved in-thread when
