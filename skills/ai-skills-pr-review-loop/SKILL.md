@@ -133,8 +133,8 @@ after an independent local review subagent has reviewed the latest push.
   relies on both
 - low-confidence finding audit status for the current head:
   `pending`, `completed`, or `not-applicable`
-- untriaged findings that accounts without write access wrote only in a review
-  body, listed for the user
+- untriaged findings that any account outside the triage rule wrote only in a
+  review body, listed for the user
 - captured session preferences or explicit note that the loop was skipped
 - handled review threads with explicit valid or invalid classification,
   required replies, and final resolution
