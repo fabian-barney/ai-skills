@@ -99,8 +99,9 @@ after an independent local review subagent has reviewed the latest push.
 11. When the review is posted, audit the low-confidence and non-thread findings
    from it, from earlier loop reviews, and from human reviews and PR conversation
    comments by accounts with write access, as long as they have no recorded
-   outcome. Record whether the audit is `completed` or `not-applicable`. If
-   checks are still running, keep the PR active and continue with the next item.
+   outcome. Record whether the audit is `completed` or `not-applicable`. Do not
+   wait for running checks before handling findings in step 12. When only running
+   checks are left, keep the PR active and continue with the next item.
 12. For thread-backed findings, apply skill `ai-skills-pr-review` and skill `ai-skills-pr-review-respond`
     to classify handled findings as valid or invalid, reply to every handled
     thread, fix every valid finding, and resolve all handled threads before the

@@ -70,7 +70,7 @@ merge authority is explicit.
    replies, and unposted session claims as merge-readiness proof. Apply the
    evidence conditions in `references/post-push-review.md`.
 8. Verify that all required checks are green for the current head commit.
-9. Verify that no required review conversations remain unresolved, and that
+9. Verify that every inline review thread from any account is resolved, and that
    every finding from the independent local reviews by trusted accounts and from
    human reviews and PR conversation comments by accounts with write access,
    whichever commit they cover and including findings only in a review body, has
@@ -120,7 +120,7 @@ merge authority is explicit.
   subagent, posted by a trusted account, with a `commit_id` equal to the current
   head and the current base branch
 - required checks are green on the current head
-- review threads are resolved according to repository policy
+- every inline review thread is resolved, whoever opened it
 - every finding from the reviews named in the merge gate has a recorded
   classification and outcome
 - the merge decision is explicit and auditable

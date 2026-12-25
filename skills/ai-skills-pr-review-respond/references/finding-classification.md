@@ -11,9 +11,10 @@ introduces nor worsens it, and fixing it is not part of the linked issue, its
 acceptance criteria, or the stated scope of the PR. An incomplete fix or an unmet
 acceptance criterion is always `valid`.
 
-For an issue outside the current scope, say in the reply that it is real but out of scope, and record it as a
-follow-up issue. Report an exploitable vulnerability in released code of a public
-repository privately to the user instead of opening a public issue.
+For an issue outside the current scope, say in the reply that it is real but out
+of scope, and record it as a follow-up issue. Report an exploitable vulnerability
+in released code of a public repository privately to the user instead of opening
+a public issue.
 
 Every handled finding should move into one of these states explicitly.
 Missing evidence, missing ruleset-read confirmation, or missing closure

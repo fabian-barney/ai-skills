@@ -41,6 +41,26 @@ human findings and recorded outcomes:
 gh api --paginate "repos/<OWNER>/<REPO>/issues/<NUMBER>/comments?per_page=100"
 ```
 
+Read the resolved state and the replies of every inline thread, across all pages:
+
+```sh
+gh api graphql --paginate -F owner=<OWNER> -F repo=<REPO> -F number=<NUMBER> -f query='
+query($owner: String!, $repo: String!, $number: Int!, $endCursor: String) {
+  repository(owner: $owner, name: $repo) {
+    pullRequest(number: $number) {
+      reviewThreads(first: 50, after: $endCursor) {
+        pageInfo { hasNextPage endCursor }
+        nodes {
+          id
+          isResolved
+          comments(first: 100) { nodes { author { login } body } }
+        }
+      }
+    }
+  }
+}'
+```
+
 GitHub also lists inline comments and thread replies as `COMMENTED` reviews with
 an empty body. They are not review evidence.
 

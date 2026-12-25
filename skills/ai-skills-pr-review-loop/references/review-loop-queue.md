@@ -8,7 +8,8 @@ Use round-robin progression across active PRs:
    `review-submitted`, or `review-blocked`
 4. start one independent review subagent only when the current head is
    `review-required`
-5. skip items with running checks or a running reviewer for the current head
+5. skip an item while a reviewer runs for its current head, or when only running
+   checks are left; triage and fix posted findings without waiting for checks
 6. continue with the next item instead of waiting
 
 This keeps multiple PRs moving in parallel while preserving the rule that each

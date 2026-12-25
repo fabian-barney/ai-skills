@@ -22,7 +22,8 @@ Treat the PR as merge-ready only when all of the following are true:
   outcome records but never review evidence
 - no valid finding from any of those reviews or comments remains unfixed
 - no `CHANGES_REQUESTED` review from an account with write access is outstanding
-- no required review threads or conversations remain unresolved
+- every inline review thread is resolved, whoever opened it and whatever the
+  branch protection settings require
 - all required checks are green on the current head commit
 - protected-branch discipline is satisfied by a feature branch and PR
 - merge authority is valid for the acting user and instruction context

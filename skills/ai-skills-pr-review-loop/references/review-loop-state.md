@@ -98,7 +98,8 @@ evaluation round:
 - `review-signal-state` is `review-submitted`
 - `last-reviewed-head-oid` equals `current-head-oid`
 - `last-reviewed-base-branch` equals the current base branch of the PR
-- no open review threads remain
+- no open review threads remain in the complete, paginated thread list, whoever
+  opened them
 - no `CHANGES_REQUESTED` review from an account with write access is outstanding
 - every finding from the reviews and comments to triage, including findings only
   in a review body, is classified, and no valid one remains unfixed
