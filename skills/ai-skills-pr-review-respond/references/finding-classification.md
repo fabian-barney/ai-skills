@@ -6,8 +6,12 @@ Use these states:
 - `invalid`: the finding does not hold given the current code, rules, or
   evidence, or it is a real issue outside the current scope
 
-A real issue is outside the current scope when the change neither introduces nor
-worsens it. Say in the reply that it is real but out of scope, and record it as a
+A real issue is outside the current scope only when the change neither
+introduces nor worsens it, and fixing it is not part of the linked issue, its
+acceptance criteria, or the stated scope of the PR. An incomplete fix or an unmet
+acceptance criterion is always `valid`.
+
+For an issue outside the current scope, say in the reply that it is real but out of scope, and record it as a
 follow-up issue. Report an exploitable vulnerability in released code of a public
 repository privately to the user instead of opening a public issue.
 

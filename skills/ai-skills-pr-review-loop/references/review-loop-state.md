@@ -66,9 +66,13 @@ as exactly one of:
 
 - `pending`: no review is posted for `current-head-oid` yet, or its findings are
   not triaged yet; this value never passes the gate
-- `completed`: the review for `current-head-oid` contained low-confidence or
+- `completed`: the reviews of `current-head-oid` contained low-confidence or
   non-thread findings, and each was triaged before the PR was treated as clean
-- `not-applicable`: the review for `current-head-oid` contained none
+- `not-applicable`: the reviews of `current-head-oid` contained none
+
+The reviews of `current-head-oid` are the loop's own review and every human
+review of that head by an account with write access. A new review of the head
+sets the status back to `pending`.
 
 The review-readiness gate passes only when all of these are true in the same
 evaluation round:
@@ -78,7 +82,8 @@ evaluation round:
 - `last-reviewed-base-branch` equals the current base branch of the PR
 - no open review threads remain
 - no `CHANGES_REQUESTED` review from an account with write access is outstanding
-- no valid finding from the review for `current-head-oid` remains unfixed
+- every finding from the reviews of `current-head-oid`, including findings only
+  in a review body, is classified, and no valid one remains unfixed
 - `low-confidence-findings-audit-status` is `completed` or `not-applicable`
 - required checks are green
 - the PR body links the main issue with an issue-closing link

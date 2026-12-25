@@ -93,8 +93,9 @@ after an independent local review subagent has reviewed the latest push.
 10. If the harness cannot start an independent subagent, or the reviewer or the
    posting fails again after one retry, treat the head as `review-blocked`,
    report the blocker, and never substitute self-review.
-11. When the review is posted, audit its low-confidence and non-thread
-   findings. Record whether the audit is `completed` or `not-applicable`. If
+11. When the review is posted, audit the low-confidence and non-thread findings
+   from it and from every human review of the current head by an account with
+   write access. Record whether the audit is `completed` or `not-applicable`. If
    checks are still running, keep the PR active and continue with the next
    item.
 12. For thread-backed findings, apply skill `ai-skills-pr-review` and skill `ai-skills-pr-review-respond`
@@ -104,7 +105,7 @@ after an independent local review subagent has reviewed the latest push.
     invalid, fix every valid finding, and record each outcome in one PR
     comment. When a finding repeats one already shown to be invalid, reply with
     a pointer to the earlier rationale after confirming that it still holds.
-    Handle a real defect that the PR neither introduces nor worsens through the
+    Handle real defects that may lie outside the PR's scope through the
     out-of-scope rule of skill `ai-skills-pr-review-respond`.
 13. If fixes were pushed, restart the same post-push review cycle for that PR
    with a new reviewer instead of treating earlier review results as
