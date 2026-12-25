@@ -85,8 +85,12 @@ or loop decisions are not findings. Read the conversation comments with
 `gh api --paginate "repos/<OWNER>/<REPO>/issues/<NUMBER>/comments?per_page=100"`.
 Check the access with
 `gh api "repos/<OWNER>/<REPO>/collaborators/<LOGIN>/permission" --jq .permission`;
-only `write` and `admin` count, and `author_association` does not prove it. A new
-review or comment with findings sets the status back to `pending`.
+only `write` and `admin` count, and `author_association` does not prove it. The
+call needs push access. A 403 response means that the access is unknown, never
+that it is missing: treat findings and `CHANGES_REQUESTED` reviews of that
+account as if it had write access, do not accept its classifications, outcomes,
+or decisions, and tell the user. A new review or comment with findings sets the
+status back to `pending`.
 
 Findings that any other account wrote only in a review body or a PR conversation
 comment, meaning all findings outside the reviews to triage, do not block the

@@ -63,12 +63,12 @@ merge authority is explicit.
 6. Verify that a completed review covers the current head commit, not only an
    earlier one.
 7. Verify through the platform API that this review is a submitted PR review
-   from an independent local review subagent, as defined by skill `ai-skills-pr-review-loop`,
-   that its author is trusted for it, that its `commit_id` equals the current
-   head commit, and that it names the current base branch. If it is missing, stop
-   with a not-ready decision. Reject self-review, plain PR comments, thread
-   replies, and unposted session claims as merge-readiness proof. Apply the
-   evidence conditions in `references/post-push-review.md`.
+   from an independent local review subagent that meets the evidence conditions
+   in `references/post-push-review.md`: its author is trusted for it, its
+   `commit_id` equals the current head commit, and it names the current base
+   branch. If it is missing, stop with a not-ready decision. Reject self-review,
+   plain PR comments, thread replies, and unposted session claims as
+   merge-readiness proof.
 8. Verify that all required checks are green for the current head commit.
 9. Verify that every inline review thread from any account is resolved, and that
    every finding from the independent local reviews by trusted accounts and from

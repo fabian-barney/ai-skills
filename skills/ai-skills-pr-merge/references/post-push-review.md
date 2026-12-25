@@ -14,8 +14,10 @@ After each push:
 - treat a missing or blocked reviewer as a blocked merge state, not as a reason
   for self-review
 
-Accept only an independent local agent review as evidence. All of these must be
-true:
+Accept only an independent local agent review as evidence. It comes from a
+subagent that the local agent harness started with fresh context for this head
+commit: not a fork, not a resumed reviewer, and not the implementing agent. All
+of these must be true:
 
 - its author is the account that runs the review loop or another account the user
   explicitly trusts for it
@@ -44,7 +46,7 @@ gh api --paginate "repos/<OWNER>/<REPO>/issues/<NUMBER>/comments?per_page=100"
 Read the resolved state and the replies of every inline thread, across all pages:
 
 ```sh
-gh api graphql --paginate -F owner=<OWNER> -F repo=<REPO> -F number=<NUMBER> -f query='
+gh api graphql --paginate -f owner=<OWNER> -f repo=<REPO> -F number=<NUMBER> -f query='
 query($owner: String!, $repo: String!, $number: Int!, $endCursor: String) {
   repository(owner: $owner, name: $repo) {
     pullRequest(number: $number) {
@@ -72,5 +74,10 @@ the permission, because `author_association` does not prove write access. Only
 ```sh
 gh api "repos/<OWNER>/<REPO>/collaborators/<LOGIN>/permission" --jq .permission
 ```
+
+This call needs push access. A 403 response means that the access is unknown,
+never that it is missing: treat findings and `CHANGES_REQUESTED` reviews of that
+account as if it had write access, do not accept its classifications or outcomes,
+and tell the user.
 
 Passing CI alone is never enough to merge.
