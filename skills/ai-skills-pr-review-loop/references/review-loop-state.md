@@ -30,7 +30,8 @@ Define `review-signal-state` as exactly one of:
   trusts for it, as a GitHub review whose `commit_id` equals `current-head-oid`
   and whose reviewed base branch is the PR's current base branch
 - `review-blocked`: the harness cannot start an independent subagent, or the
-  reviewer or the posting failed again after one retry for `current-head-oid`
+  review preparation, the reviewer, or the posting failed again after one retry
+  for `current-head-oid`
 
 `review-blocked` ends only when the head changes or the reported blocker is
 resolved. Do not start another reviewer on later queue passes before that.

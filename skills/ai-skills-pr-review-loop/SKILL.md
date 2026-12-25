@@ -91,9 +91,10 @@ after an independent local review subagent has reviewed the latest push.
    differs. Otherwise post the complete result as one GitHub review pinned to
    that commit before classifying any finding. Withhold only what
    `references/local-review-subagent.md` requires, such as secret values.
-10. If the harness cannot start an independent subagent, or the reviewer or the
-   posting fails again after one retry, treat the head as `review-blocked`,
-   report the blocker, and never substitute self-review.
+10. If the harness cannot start an independent subagent, or the review
+   preparation, the reviewer, or the posting fails again after one retry, treat
+   the head as `review-blocked`, report the blocker, and never substitute
+   self-review.
 11. When the review is posted, audit the low-confidence and non-thread findings
    from it, from earlier loop reviews, and from human reviews by accounts with
    write access, as long as they have no recorded outcome. Record whether the

@@ -81,8 +81,10 @@ Return:
    git merge-base "<REMOTE>/<BASE_BRANCH>" "<HEAD_OID>"
    ```
 
-   Do not use the tip of the base branch. Stop if a command fails or
-   `<HEAD_OID>` is not available locally. Set the head to `review-running`.
+   Do not use the tip of the base branch. If a command fails or `<HEAD_OID>` is
+   not available locally, retry this step once. If it fails again, set the head
+   to `review-blocked` with the concrete error and continue with other active
+   PRs. Otherwise set the head to `review-running`.
 2. Start one reviewer. Run it in the background when the harness supports
    that, and continue with other active PRs.
 3. When it returns, read `headRefOid` and the base branch again. If either
