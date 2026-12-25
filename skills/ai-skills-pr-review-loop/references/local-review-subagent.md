@@ -69,10 +69,11 @@ Return:
 
 ## Running A Round
 
-1. Capture the current PR `headRefOid`. Fetch both sides with
-   `git fetch origin <BASE_BRANCH> pull/<NUMBER>/head` and confirm that
-   `<HEAD_OID>` is available locally. Compute `<BASE_OID>` with
-   `git merge-base origin/<BASE_BRANCH> <HEAD_OID>`. Do not use the tip of the
+1. Capture the current PR `headRefOid`. Use the git remote that points at
+   `<OWNER>/<REPO>`; in a fork-based clone that is usually not `origin`. Fetch
+   both sides with `git fetch <REMOTE> <BASE_BRANCH> pull/<NUMBER>/head` and
+   confirm that `<HEAD_OID>` is available locally. Compute `<BASE_OID>` with
+   `git merge-base <REMOTE>/<BASE_BRANCH> <HEAD_OID>`. Do not use the tip of the
    base branch. Record `last-review-started-at` and set the
    head to `review-running`.
 2. Start one reviewer. Run it in the background when the harness supports

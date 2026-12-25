@@ -65,7 +65,8 @@ that stops completion.
 5. For valid findings, apply a bounded fix before completion and prefer adding
    a focused regression test or proof of behavior.
 6. For invalid findings, explain the concrete rationale instead of dismissing
-   the concern vaguely.
+   the concern vaguely. For real issues outside the current scope, follow the
+   out-of-scope rule in `references/finding-classification.md`.
 7. Reply to every handled thread with the classification, concise outcome,
    checks run, and anything that remains unverified.
 8. Resolve every handled thread at the end of the response cycle. If

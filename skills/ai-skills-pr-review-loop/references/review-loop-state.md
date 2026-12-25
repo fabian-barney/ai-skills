@@ -24,14 +24,15 @@ Treat `current-head-oid` as the current PR `headRefOid`.
 
 Define `review-signal-state` as exactly one of:
 
-- `review-required`: no independent local review is posted for
-  `current-head-oid`, no reviewer is running for it, and it is not
-  `review-blocked`
+- `review-required`: no independent local review covering `current-head-oid` and
+  the current base branch is posted, no reviewer is running for them, and the
+  head is not `review-blocked`
 - `review-running`: an independent review subagent was started for
   `current-head-oid` and its result is not posted yet
 - `review-submitted`: the result of an independent review subagent is posted
   by the account that runs this loop, or another account the user explicitly
   trusts for it, as a GitHub review whose `commit_id` equals `current-head-oid`
+  and whose reviewed base branch is the PR's current base branch
 - `review-blocked`: the harness cannot start an independent subagent, or the
   reviewer or the posting failed again after one retry for `current-head-oid`
 

@@ -68,8 +68,8 @@ merge authority is explicit.
    author and human-review conditions in `references/post-push-review.md`.
 8. Verify that all required checks are green for the current head commit.
 9. Verify that no required review conversations remain unresolved, and that
-   every finding of the accepted review, including findings only in its body, has
-   a recorded classification and outcome. A missing classification blocks the
+   every finding from every qualifying review of the current head, including
+   findings only in a review body, has a recorded classification and outcome. A missing classification blocks the
    merge.
 10. Verify that the merge method respects repository policy and never requires a
    force, admin-bypass, or skipped required gate.
@@ -113,5 +113,6 @@ merge authority is explicit.
   current head
 - required checks are green on the current head
 - review threads are resolved according to repository policy
-- every finding of the accepted review has a recorded classification and outcome
+- every finding from every qualifying review of the current head has a recorded
+  classification and outcome
 - the merge decision is explicit and auditable

@@ -10,6 +10,7 @@
   local agent harness. Each round posts its findings as a PR review pinned to the reviewed head commit.
 - Aligned `ai-skills-pr-merge` and `ai-skills-plan` with the local review flow. Self-review and plain PR comments do
   not satisfy the merge gate.
+- Clarified in `ai-skills-pr-review-respond` that real issues outside the current scope are recorded as follow-ups.
 
 ### Removed
 

@@ -8,9 +8,10 @@ Treat the PR as merge-ready only when all of the following are true:
   it is not a self-review, a thread reply, or a plain PR comment
 - the author of that review was checked and qualifies
 - that review names the PR's current base branch, when it is a local agent review
-- every finding from that review, including findings only in its body, is
-  classified as valid or invalid with a recorded outcome
-- no valid finding from that review remains unfixed
+- every finding from every qualifying review of the current head commit,
+  including findings only in a review body, is classified as valid or invalid
+  with a recorded outcome
+- no valid finding from any of those reviews remains unfixed
 - no `CHANGES_REQUESTED` review from an account with write access is outstanding
 - no required review threads or conversations remain unresolved
 - all required checks are green on the current head commit

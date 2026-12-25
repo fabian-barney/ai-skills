@@ -104,10 +104,8 @@ after an independent local review subagent has reviewed the latest push.
     invalid, fix every valid finding, and record each outcome in one PR
     comment. When a finding repeats one already shown to be invalid, reply with
     a pointer to the earlier rationale after confirming that it still holds.
-    Classify a real defect that the PR neither introduces nor worsens as invalid
-    for the current scope. Say that it is real but out of scope, and record it as
-    a follow-up issue. Report a withheld vulnerability privately to the user
-    instead of opening a public issue.
+    Handle a real defect that the PR neither introduces nor worsens through the
+    out-of-scope rule of skill `ai-skills-pr-review-respond`.
 13. If fixes were pushed, restart the same post-push review cycle for that PR
    with a new reviewer instead of treating earlier review results as
    sufficient. When another round is needed but `valid-finding-rounds` has
