@@ -74,8 +74,8 @@ Return:
    head to `review-running`.
 2. Start one reviewer. Run it in the background when the harness supports
    that, and continue with other active PRs.
-3. When it returns, read `headRefOid` again. If it differs from the reviewed
-   commit, discard the result and set the new head to `review-required`.
+3. When it returns, read `headRefOid` and the base branch again. If either
+   differs from what was reviewed, discard the result and set the new head to `review-required`.
 4. If the result is missing, incomplete, or names another commit, start one
    new reviewer for the same head. If that fails too, set the head to
    `review-blocked`.
@@ -102,13 +102,14 @@ approve or request changes on their own PR. Findings on a line of the diff
 become inline comments. All other findings go into the review body.
 
 1. Write the payload to a temporary JSON file outside the repository. Keep the
-   first body line exactly as shown, because skill `ai-skills-pr-merge` relies on it:
+   first body line and the `Base` line exactly as shown, because skill `ai-skills-pr-merge`
+   relies on them:
 
    ```json
    {
      "commit_id": "<HEAD_OID>",
      "event": "COMMENT",
-     "body": "Independent local agent review of `<HEAD_OID>`\n\nRound: <ROUND>\n\nResult: <N> findings\n\nCoverage: <COVERAGE>\n\nFindings outside the diff: <FINDINGS_OR_NONE>",
+     "body": "Independent local agent review of `<HEAD_OID>`\n\nRound: <ROUND>\n\nBase: `<BASE_BRANCH>` at merge base `<BASE_OID>`\n\nResult: <N> findings\n\nCoverage: <COVERAGE>\n\nFindings outside the diff: <FINDINGS_OR_NONE>",
      "comments": [
        {
          "path": "src/example.ts",

@@ -67,7 +67,10 @@ merge authority is explicit.
    replies, and unposted session claims as merge-readiness proof. Apply the
    author and human-review conditions in `references/post-push-review.md`.
 8. Verify that all required checks are green for the current head commit.
-9. Verify that no required review conversations remain unresolved.
+9. Verify that no required review conversations remain unresolved, and that
+   every finding of the accepted review, including findings only in its body, has
+   a recorded classification and outcome. A missing classification blocks the
+   merge.
 10. Verify that the merge method respects repository policy and never requires a
    force, admin-bypass, or skipped required gate.
 11. Merge only when every gate in `references/merge-gate.md` is satisfied in the
@@ -110,4 +113,5 @@ merge authority is explicit.
   current head
 - required checks are green on the current head
 - review threads are resolved according to repository policy
+- every finding of the accepted review has a recorded classification and outcome
 - the merge decision is explicit and auditable

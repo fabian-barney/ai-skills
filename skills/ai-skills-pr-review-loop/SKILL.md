@@ -73,12 +73,14 @@ after an independent local review subagent has reviewed the latest push.
 6. If a review from an independent local subagent is already posted for
    `headRefOid` by the account that runs this loop, or by another account the
    user explicitly trusts for it, treat the head as `review-submitted` and
-   continue with its results. Ignore such reviews from any other account.
+   continue at step 11. Ignore such reviews from any other account. A review of
+   another base branch does not count.
 7. If a reviewer is still running for `headRefOid`, treat the head as
    `review-running` and continue with the next item without starting another
    reviewer.
 8. If the head is `review-blocked` and its blocker is unresolved, report it and
-   continue with the next item. Otherwise treat the head as `review-required`.
+   continue with the next item. If the head has no accepted review, no running
+   reviewer, and no unresolved blocker, treat the head as `review-required`.
    Start one new, independent review subagent with fresh context by following
    `references/local-review-subagent.md`, record `last-review-started-at`, then
    move on to the next item without blocking.
@@ -123,8 +125,9 @@ after an independent local review subagent has reviewed the latest push.
   `review-submitted`, or `review-blocked`
 - one posted GitHub review per completed round, pinned to the reviewed head
   commit, whose body starts with the fixed line
-  `Independent local agent review of` followed by that commit; skill `ai-skills-pr-merge`
-  relies on this line
+  `Independent local agent review of` followed by that commit as a Markdown code
+  span, and which names the reviewed base branch; skill `ai-skills-pr-merge`
+  relies on both
 - low-confidence finding audit status for the current head:
   `pending`, `completed`, or `not-applicable`
 - captured session preferences or explicit note that the loop was skipped

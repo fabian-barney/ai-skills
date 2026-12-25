@@ -17,7 +17,8 @@ Accept only these reviews as evidence:
 
 - independent local agent review: its author is the account that runs the review
   loop or another account the user explicitly trusts for it, and the body starts
-  with `Independent local agent review of` followed by the current head commit
+  with `Independent local agent review of`, followed by the current head commit
+  as a Markdown code span, and names the PR's current base branch
 - human review: its author is a non-bot account with write access to the
   repository and is neither the PR author nor the acting account, and its state
   is `APPROVED`, or `COMMENTED` with a review summary in the body

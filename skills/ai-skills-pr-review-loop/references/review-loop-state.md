@@ -10,6 +10,7 @@ Track each active PR with at least these fields:
 - `last-review-started-at`
 - `last-review-submitted-at`
 - `last-reviewed-head-oid`
+- `last-reviewed-base-branch`
 - `last-review-id`
 - `open-review-threads`
 - `new-valid-findings`
@@ -37,7 +38,9 @@ Define `review-signal-state` as exactly one of:
 `review-blocked` ends only when the head changes or the reported blocker is
 resolved. Do not start another reviewer on later queue passes before that.
 
-A review tied to an older head never satisfies `current-head-oid`. When a
+A review tied to an older head never satisfies `current-head-oid`. When the PR
+moves to another base branch, its head becomes `review-required` again. New
+commits on the same base branch do not require a new review. When a
 session resumes and no reviewer is known to be running, derive the state from
 the complete, paginated list of reviews posted on the PR. Check their author first: on public repositories
 anyone can post a review that imitates the expected body.
@@ -68,6 +71,7 @@ evaluation round:
 
 - `review-signal-state` is `review-submitted`
 - `last-reviewed-head-oid` equals `current-head-oid`
+- `last-reviewed-base-branch` equals the current base branch of the PR
 - no open review threads remain
 - no `CHANGES_REQUESTED` review from an account with write access is outstanding
 - no valid finding from the review for `current-head-oid` remains unfixed
