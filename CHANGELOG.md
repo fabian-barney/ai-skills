@@ -2,6 +2,22 @@
 
 # Changelog
 
+## Unreleased
+
+### Changed
+
+- Replaced the GitHub Copilot review flow in `ai-skills-pr-review-loop` with an independent review subagent in the
+  local agent harness. Each round posts its findings as a PR review pinned to the reviewed head commit.
+- **Breaking:** `ai-skills-pr-merge` now always requires a posted independent local agent review of the current head.
+  Human reviews and hosted review bots alone no longer satisfy the merge gate, and neither do self-review or plain PR
+  comments. Findings and `CHANGES_REQUESTED` reviews from people with write access must be handled before the merge.
+- Aligned `ai-skills-plan` with the local review flow.
+- Clarified in `ai-skills-pr-review-respond` that real issues outside the current scope are recorded as follow-ups.
+
+### Removed
+
+- Removed the GitHub Copilot review trigger procedure, its pending-request states, and its 5-minute waiting rule.
+
 ## 0.3.0 - 2026-06-02
 
 ### Added

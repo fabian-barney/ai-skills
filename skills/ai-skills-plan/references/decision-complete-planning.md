@@ -11,8 +11,9 @@ Distilled from the project's planning guidance.
 - Define verification before implementation starts.
 - When planning post-push PR review, review retriggering, or merge-loop work,
   consult skill `ai-skills-pr-review-loop` before finalizing the plan.
-- Do not encode PR comments, `@copilot review`, or similar ad-hoc comment
-  triggers in a plan; name the approved workflow or defer to skill `ai-skills-pr-review-loop`.
+- Do not encode hosted review bots, comment-based review triggers, or
+  self-review in a plan; defer to the independent local review subagent flow of
+  skill `ai-skills-pr-review-loop`.
 - If new information changes the plan materially, refresh the plan first.
 - End by re-reading governing rulesets and correcting any plan
   non-conformance before presenting the plan as complete.

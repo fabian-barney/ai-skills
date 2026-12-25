@@ -61,7 +61,8 @@ implicit.
    tradeoffs.
 5. If the plan includes post-push review, review retriggering, or merge-loop
    work, consult skill `ai-skills-pr-review-loop` before finalizing the plan
-   and prohibit comment-based review triggers such as `@copilot review`.
+   and plan its independent local review subagent flow instead of hosted review
+   bots or comment-based review triggers.
 6. Produce a decision-complete plan covering approach, dependencies, edge
    cases, verification, and acceptance signals.
 7. If a user answer has significant impact on the plan, present the altered
@@ -97,8 +98,8 @@ implicit.
   confirming conformance
 - do not ask questions that can be resolved by repository exploration
 - do not leave critical behavior, interfaces, or test strategy implicit
-- do not propose PR comments, `@copilot review`, or similar comment-based
-  review triggers in a plan; defer to skill `ai-skills-pr-review-loop`
+- do not propose hosted review bots, comment-based review triggers, or
+  self-review in a plan; defer to skill `ai-skills-pr-review-loop`
 - do not treat a materially changed plan as unchanged after new answers arrive
 
 # Exit Checks
@@ -111,6 +112,6 @@ implicit.
 - important assumptions are explicit
 - verification steps and acceptance signals are concrete
 - any plan with review-loop or merge-loop work consulted skill `ai-skills-pr-review-loop`
-  and avoided comment-based review triggers
+  and avoided hosted review bots, comment-based review triggers, and self-review
 - any answer that materially changed the approach is reflected in the latest
   plan

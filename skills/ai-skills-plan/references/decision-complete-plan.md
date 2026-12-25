@@ -20,5 +20,6 @@ When governing rulesets exist, the plan must start with a complete-ruleset read
 task and end with a complete-ruleset conformance re-read.
 
 If the plan includes post-push review, review retriggering, or merge-loop work,
-it must consult skill `ai-skills-pr-review-loop` and must not propose PR
-comments such as `@copilot review` as the trigger mechanism.
+it must consult skill `ai-skills-pr-review-loop` and use its independent local
+review subagent flow. It must not propose hosted review bots, comment-based
+review triggers, or self-review.
