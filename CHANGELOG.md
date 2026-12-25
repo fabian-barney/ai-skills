@@ -8,8 +8,10 @@
 
 - Replaced the GitHub Copilot review flow in `ai-skills-pr-review-loop` with an independent review subagent in the
   local agent harness. Each round posts its findings as a PR review pinned to the reviewed head commit.
-- Aligned `ai-skills-pr-merge` and `ai-skills-plan` with the local review flow. Self-review and plain PR comments do
-  not satisfy the merge gate.
+- **Breaking:** `ai-skills-pr-merge` now always requires a posted independent local agent review of the current head.
+  Human reviews and hosted review bots alone no longer satisfy the merge gate, and neither do self-review or plain PR
+  comments. Human findings must still be handled, and an outstanding `CHANGES_REQUESTED` review blocks the merge.
+- Aligned `ai-skills-plan` with the local review flow.
 - Clarified in `ai-skills-pr-review-respond` that real issues outside the current scope are recorded as follow-ups.
 
 ### Removed

@@ -33,7 +33,7 @@ merge authority is explicit.
 - the submitted reviews and the commit each one covers
 - the posted independent local agent review, including its author, `commit_id`,
   base branch, and findings
-- human reviews of the current head commit
+- human reviews on the PR, whichever commit they cover
 - unresolved review threads or conversations
 - required status checks for the current head commit
 - repository merge permissions and policies
@@ -69,9 +69,9 @@ merge authority is explicit.
    evidence conditions in `references/post-push-review.md`.
 8. Verify that all required checks are green for the current head commit.
 9. Verify that no required review conversations remain unresolved, and that
-   every finding from the independent review and from human reviews of the
-   current head by accounts with write access, including findings only in a
-   review body, has a recorded classification and outcome. A missing
+   every finding from the independent review and from human reviews on the PR by
+   accounts with write access, whichever commit they cover and including findings
+   only in a review body, has a recorded classification and outcome. A missing
    classification blocks the merge.
 10. Verify that the merge method respects repository policy and never requires a
    force, admin-bypass, or skipped required gate.

@@ -2,18 +2,14 @@
 
 Track each active PR with at least these fields:
 
-- `last-push-at`
 - `current-head-oid`
 - `review-signal-state`
 - `review-round`
 - `valid-finding-rounds`
-- `last-review-started-at`
-- `last-review-submitted-at`
 - `last-reviewed-head-oid`
 - `last-reviewed-base-branch`
-- `last-review-id`
 - `open-review-threads`
-- `new-valid-findings`
+- `unfixed-valid-findings`
 - `low-confidence-findings-audit-status`
 - `required-checks-green`
 - `issue-link-present`
@@ -66,15 +62,16 @@ as exactly one of:
 
 - `pending`: no review is posted for `current-head-oid` yet, or its findings are
   not triaged yet; this value never passes the gate
-- `completed`: the reviews of `current-head-oid` contained low-confidence or
-  non-thread findings, and each was triaged before the PR was treated as clean
-- `not-applicable`: the reviews of `current-head-oid` contained none
+- `completed`: the reviews to triage contained low-confidence or non-thread
+  findings, and each was triaged before the PR was treated as clean
+- `not-applicable`: the reviews to triage contained none
 
-The reviews of `current-head-oid` are the loop's own review and every human
-review of that head by an account with write access. Check that access with
+The reviews to triage are the loop's own review of `current-head-oid` and every
+human review on the PR by an account with write access that has findings without
+a recorded outcome, whichever commit it covers. Check that access with
 `gh api "repos/<OWNER>/<REPO>/collaborators/<LOGIN>/permission" --jq .permission`;
 only `write` and `admin` count, and `author_association` does not prove it. A new
-review of the head sets the status back to `pending`.
+review sets the status back to `pending`.
 
 The review-readiness gate passes only when all of these are true in the same
 evaluation round:
@@ -84,8 +81,8 @@ evaluation round:
 - `last-reviewed-base-branch` equals the current base branch of the PR
 - no open review threads remain
 - no `CHANGES_REQUESTED` review from an account with write access is outstanding
-- every finding from the reviews of `current-head-oid`, including findings only
-  in a review body, is classified, and no valid one remains unfixed
+- every finding from the reviews to triage, including findings only in a review
+  body, is classified, and no valid one remains unfixed
 - `low-confidence-findings-audit-status` is `completed` or `not-applicable`
 - required checks are green
 - the PR body links the main issue with an issue-closing link

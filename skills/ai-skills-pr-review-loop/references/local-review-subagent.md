@@ -74,8 +74,7 @@ Return:
    both sides with `git fetch <REMOTE> <BASE_BRANCH> pull/<NUMBER>/head` and
    confirm that `<HEAD_OID>` is available locally. Compute `<BASE_OID>` with
    `git merge-base <REMOTE>/<BASE_BRANCH> <HEAD_OID>`. Do not use the tip of the
-   base branch. Record `last-review-started-at` and set the
-   head to `review-running`.
+   base branch. Set the head to `review-running`.
 2. Start one reviewer. Run it in the background when the harness supports
    that, and continue with other active PRs.
 3. When it returns, read `headRefOid` and the base branch again. If either

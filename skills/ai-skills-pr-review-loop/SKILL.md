@@ -38,7 +38,7 @@ after an independent local review subagent has reviewed the latest push.
 - one or more active PRs with their latest head commits
 - session entry preferences when already answered:
   `RUN_REVIEW_LOOP`, `IMPLEMENT_AFTER_PLAN`, and `MERGE_AFTER_CLEAN_LOOP`
-- the latest push time, current head commit, posted reviews, review threads,
+- the current head commit, base branch, posted reviews, review threads,
   low-confidence and non-thread findings, and required checks for each PR
 - repository preferences about whether clean PRs should be merged
 - an agent harness that can start a subagent with fresh context
@@ -82,8 +82,8 @@ after an independent local review subagent has reviewed the latest push.
    continue with the next item. If the head has no accepted review, no running
    reviewer, and no unresolved blocker, treat the head as `review-required`.
    Start one new, independent review subagent with fresh context by following
-   `references/local-review-subagent.md`, record `last-review-started-at`, then
-   move on to the next item without blocking.
+   `references/local-review-subagent.md`, then move on to the next item without
+   blocking.
 9. When the reviewer returns, confirm that `headRefOid` and the base branch still
    match what was reviewed. Discard the result and return to step 5 when either
    differs.
@@ -94,8 +94,8 @@ after an independent local review subagent has reviewed the latest push.
    posting fails again after one retry, treat the head as `review-blocked`,
    report the blocker, and never substitute self-review.
 11. When the review is posted, audit the low-confidence and non-thread findings
-   from it and from every human review of the current head by an account with
-   write access. Record whether the audit is `completed` or `not-applicable`. If
+   from it and from every human review on the PR by an account with write access
+   that has findings without a recorded outcome, whichever commit it covers. Record whether the audit is `completed` or `not-applicable`. If
    checks are still running, keep the PR active and continue with the next
    item.
 12. For thread-backed findings, apply skill `ai-skills-pr-review` and skill `ai-skills-pr-review-respond`
