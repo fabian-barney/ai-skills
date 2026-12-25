@@ -66,9 +66,10 @@ as exactly one of:
   findings, and each was triaged before the PR was treated as clean
 - `not-applicable`: the reviews to triage contained none
 
-The reviews to triage are the loop's own review of `current-head-oid` and every
-human review on the PR by an account with write access that has findings without
-a recorded outcome, whichever commit it covers. Check that access with
+The reviews to triage are the loop's own review of `current-head-oid`, plus every
+earlier loop review by a trusted account and every human review by an account
+with write access that has findings without a recorded outcome, whichever commit
+it covers. Check that access with
 `gh api "repos/<OWNER>/<REPO>/collaborators/<LOGIN>/permission" --jq .permission`;
 only `write` and `admin` count, and `author_association` does not prove it. A new
 review sets the status back to `pending`.

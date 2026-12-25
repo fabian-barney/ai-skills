@@ -94,10 +94,10 @@ after an independent local review subagent has reviewed the latest push.
    posting fails again after one retry, treat the head as `review-blocked`,
    report the blocker, and never substitute self-review.
 11. When the review is posted, audit the low-confidence and non-thread findings
-   from it and from every human review on the PR by an account with write access
-   that has findings without a recorded outcome, whichever commit it covers. Record whether the audit is `completed` or `not-applicable`. If
-   checks are still running, keep the PR active and continue with the next
-   item.
+   from it, from earlier loop reviews, and from human reviews by accounts with
+   write access, as long as they have no recorded outcome. Record whether the
+   audit is `completed` or `not-applicable`. If checks are still running, keep
+   the PR active and continue with the next item.
 12. For thread-backed findings, apply skill `ai-skills-pr-review` and skill `ai-skills-pr-review-respond`
     to classify handled findings as valid or invalid, reply to every handled
     thread, fix every valid finding, and resolve all handled threads before the

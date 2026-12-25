@@ -9,10 +9,10 @@ Treat the PR as merge-ready only when all of the following are true:
 - that review was posted by the account that runs the review loop or by another
   account the user explicitly trusts for it
 - that review names the PR's current base branch
-- every finding from that review and from every human review on the PR by an
-  account with write access, whichever commit it covers and including findings
-  only in a review body, is classified as valid or invalid with a recorded
-  outcome
+- every finding from that review, from earlier independent local reviews by a
+  trusted account, and from human reviews by accounts with write access,
+  whichever commit they cover and including findings only in a review body, is
+  classified as valid or invalid with a recorded outcome
 - no valid finding from any of those reviews remains unfixed
 - no `CHANGES_REQUESTED` review from an account with write access is outstanding
 - no required review threads or conversations remain unresolved
