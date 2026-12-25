@@ -45,11 +45,13 @@ anyone can post a review that imitates the expected body.
 Count `review-round` per PR and increase it for every posted review. Increase
 `valid-finding-rounds` only for rounds with at least one valid finding; it is
 the counter for the 5-round limit. Reset it to 0 after a round without valid
-findings and when the user decides to continue the loop.
+findings and when the user decides to continue the loop. Record that decision in
+a PR comment that names the last completed round.
 
 When a session resumes, restore `review-round` from the `Round` line of the
 latest loop review. Recount `valid-finding-rounds` from the classifications in
-the thread replies and outcome comments of earlier rounds. If the count stays
+the thread replies and outcome comments, but only for rounds after the latest
+reset: a recorded decision to continue or a round without valid findings. If the count stays
 unclear, ask the user before starting another round.
 
 Every push resets `low-confidence-findings-audit-status` to `pending`. Define it

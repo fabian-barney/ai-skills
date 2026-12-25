@@ -122,7 +122,9 @@ after an independent local review subagent has reviewed the latest push.
 - explicit note when a current head is `review-required`, `review-running`,
   `review-submitted`, or `review-blocked`
 - one posted GitHub review per completed round, pinned to the reviewed head
-  commit and labelled as an independent local agent review
+  commit, whose body starts with the fixed line
+  `Independent local agent review of` followed by that commit; skill `ai-skills-pr-merge`
+  relies on this line
 - low-confidence finding audit status for the current head:
   `pending`, `completed`, or `not-applicable`
 - captured session preferences or explicit note that the loop was skipped

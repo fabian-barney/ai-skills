@@ -101,7 +101,8 @@ Post one review per round with event `COMMENT`. GitHub does not let PR authors
 approve or request changes on their own PR. Findings on a line of the diff
 become inline comments. All other findings go into the review body.
 
-1. Write the payload to a temporary JSON file outside the repository:
+1. Write the payload to a temporary JSON file outside the repository. Keep the
+   first body line exactly as shown, because skill `ai-skills-pr-merge` relies on it:
 
    ```json
    {
