@@ -18,8 +18,9 @@ merge authority is explicit.
 - use when deciding whether a PR is merge-ready
 - use when executing a merge in a GitHub-based review workflow
 - use as the merge child skill under skill `ai-skills-pr-review`
-- use skill `ai-skills-pr-review-loop` when the current head still needs its
-  independent local review before merge
+- when the current head still lacks its independent local review, report
+  not-ready and name skill `ai-skills-pr-review-loop` as the caller's next step;
+  do not start that loop from this skill
 - use `references/merge-gate.md` for the hard gate checklist
 - use `references/post-push-review.md` for the requirement that review must
   exist after the latest push
@@ -60,10 +61,11 @@ merge authority is explicit.
    it.
 7. Verify through the platform API that this review is a submitted PR review
    from an independent local review subagent, as defined by skill `ai-skills-pr-review-loop`,
-   and that its `commit_id` equals the current head commit. Reject self-review,
+   that its author qualifies, and that its `commit_id` equals the current head
+   commit. If it is missing, stop with a not-ready decision. Reject self-review,
    plain PR comments, thread replies, and unposted session claims as
-   merge-readiness proof. A human review satisfies this step only under the
-   conditions in `references/post-push-review.md`.
+   merge-readiness proof. Apply the author and human-review conditions in
+   `references/post-push-review.md`.
 8. Verify that all required checks are green for the current head commit.
 9. Verify that no required review conversations remain unresolved.
 10. Verify that the merge method respects repository policy and never requires a

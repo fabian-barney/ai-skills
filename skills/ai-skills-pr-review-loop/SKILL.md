@@ -71,8 +71,9 @@ after an independent local review subagent has reviewed the latest push.
    pass assumptions, capture the current `headRefOid`, and inspect required
    checks, unresolved threads, and posted reviews for that same head.
 6. If a review from an independent local subagent is already posted for
-   `headRefOid`, treat the head as `review-submitted` and continue with its
-   results.
+   `headRefOid` by the account that runs this loop, or by another account the
+   user explicitly trusts for it, treat the head as `review-submitted` and
+   continue with its results. Ignore such reviews from any other account.
 7. If a reviewer is still running for `headRefOid`, treat the head as
    `review-running` and continue with the next item without starting another
    reviewer.

@@ -112,6 +112,6 @@ implicit.
 - important assumptions are explicit
 - verification steps and acceptance signals are concrete
 - any plan with review-loop or merge-loop work consulted skill `ai-skills-pr-review-loop`
-  and avoided comment-based review triggers
+  and avoided hosted review bots, comment-based review triggers, and self-review
 - any answer that materially changed the approach is reflected in the latest
   plan

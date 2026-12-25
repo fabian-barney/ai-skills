@@ -19,7 +19,7 @@ not fall back to self-review.
 
 ## Reviewer Inputs
 
-- repository, PR number, base commit, and head commit
+- repository, PR number, merge base, and head commit
 - the linked issue and its acceptance criteria
 - the applicable repository rulesets
 - skill `ai-skills-pr-review-write` as the finding contract
@@ -66,8 +66,10 @@ Return:
 
 ## Running A Round
 
-1. Capture the current PR `headRefOid` and base commit. Record
-   `last-review-started-at` and set the head to `review-running`.
+1. Capture the current PR `headRefOid`. Fetch the base branch and compute
+   `<BASE_OID>` with `git merge-base origin/<BASE_BRANCH> <HEAD_OID>`. Do not
+   use the tip of the base branch. Record `last-review-started-at` and set the
+   head to `review-running`.
 2. Start one reviewer. Run it in the background when the harness supports
    that, and continue with other active PRs.
 3. When it returns, read `headRefOid` again. If it differs from the reviewed
@@ -118,7 +120,7 @@ become inline comments. All other findings go into the review body.
 
    ```sh
    gh api "repos/<OWNER>/<REPO>/pulls/<NUMBER>/reviews/<REVIEW_ID>" \
-     --jq '{state, commit_id, submitted_at}'
+     --jq '{state, commit_id, submitted_at, author: .user.login}'
    gh pr view <NUMBER> --json headRefOid --jq .headRefOid
    ```
 

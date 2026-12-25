@@ -6,7 +6,9 @@ Treat the PR as merge-ready only when all of the following are true:
 - that review is a submitted PR review from an independent local subagent or a
   qualifying human reviewer, its `commit_id` equals the current head commit, and
   it is not a self-review, a thread reply, or a plain PR comment
+- the author of that review was checked and qualifies
 - no valid finding from that review remains unfixed
+- no `CHANGES_REQUESTED` review from an account with write access is outstanding
 - no required review threads or conversations remain unresolved
 - all required checks are green on the current head commit
 - protected-branch discipline is satisfied by a feature branch and PR

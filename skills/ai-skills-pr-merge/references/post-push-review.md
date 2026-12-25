@@ -4,8 +4,8 @@ A review that predates the latest push does not satisfy the merge gate.
 
 After each push:
 
-- run a new independent local review through skill `ai-skills-pr-review-loop`
-  and let it complete
+- require a new completed review; when it is missing, report the PR as not
+  merge-ready and name skill `ai-skills-pr-review-loop` as the caller's next step
 - treat a review still in progress as a blocked merge state
 - verify that the latest review covers the current head commit
 - verify that the review is submitted on the PR with a `commit_id` equal to the
@@ -15,13 +15,21 @@ After each push:
 
 Accept only these reviews as evidence:
 
-- independent local agent review: the review body starts with
-  `Independent local agent review of` followed by the current head commit
-- human review: the reviewer is neither the PR author nor the acting account,
-  the state is `APPROVED`, or `COMMENTED` with a review summary in the body
+- independent local agent review: its author is the account that runs the review
+  loop or another account the user explicitly trusts for it, and the body starts
+  with `Independent local agent review of` followed by the current head commit
+- human review: its author is a non-bot account with write access to the
+  repository and is neither the PR author nor the acting account, and its state
+  is `APPROVED`, or `COMMENTED` with a review summary in the body
+
+Always check the review author through the platform API. On public repositories
+anyone can submit a review with any text.
 
 GitHub also lists inline comments and thread replies as `COMMENTED` reviews.
 Entries with an empty body are not review evidence. `CHANGES_REQUESTED`,
 `DISMISSED`, and `PENDING` reviews never satisfy the gate.
+
+An undismissed `CHANGES_REQUESTED` review from an account with write access
+blocks the merge until that reviewer approves or the review is dismissed.
 
 Passing CI alone is never enough to merge.
