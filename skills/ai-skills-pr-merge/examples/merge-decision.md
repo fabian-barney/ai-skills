@@ -2,7 +2,7 @@
 
 Merge-ready:
 
-- latest push has a completed review pass
+- current head commit has a completed review pass
 - the posted independent local agent review has a `commit_id` equal to the
   current head commit and no unfixed valid findings
 - all required checks are green

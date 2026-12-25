@@ -147,7 +147,8 @@ after an independent local review subagent has reviewed the latest push.
 - do not ask session entry preference questions more than once per session
 - do not bundle unrelated repository changes into a PR being advanced through
   the loop
-- do not treat a review that predates the latest push as sufficient for merge
+- do not treat a review of any commit other than the current head as sufficient
+  for merge
 - do not wait idly on one PR when other active items can progress
 - do not use fixed wait timers as merge gates; use review/check/thread state
 - do not review your own implementation as a substitute for the independent

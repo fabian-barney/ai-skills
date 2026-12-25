@@ -38,7 +38,10 @@ Define `review-signal-state` as exactly one of:
 `review-blocked` ends only when the head changes or the reported blocker is
 resolved. Do not start another reviewer on later queue passes before that.
 
-A review tied to an older head never satisfies `current-head-oid`. When the PR
+A review covers the PR when its `commit_id` equals `current-head-oid` and its
+base branch is the current one. Submission time does not matter: a head that
+returns to an already reviewed commit keeps that review. A review tied to
+another commit never satisfies `current-head-oid`. When the PR
 moves to another base branch, its head becomes `review-required` again. New
 commits on the same base branch do not require a new review. When a
 session resumes and no reviewer is known to be running, derive the state from
@@ -84,6 +87,6 @@ evaluation round:
 Treat missing or ambiguous review/check state as gate failure, not as an
 implicit pass.
 
-This gate only proves that the latest push was reviewed cleanly enough to be
+This gate only proves that the current head was reviewed cleanly enough to be
 considered for merge. Repository merge-method policy and final merge execution
 still belong to skill `ai-skills-pr-merge`.

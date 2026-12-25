@@ -1,7 +1,7 @@
 ---
 name: ai-skills-pr-merge
 description: >-
-  Merge a PR only after the latest push has a completed review pass, all
+  Merge a PR only after its current head has a completed review pass, all
   review conversations are resolved, and all merge gates are green. Use when
   deciding or executing a PR merge in a gated review workflow.
 ---
@@ -9,7 +9,7 @@ description: >-
 
 # Purpose
 
-Enforce the final merge gate so a PR is merged only after the latest push is
+Enforce the final merge gate so a PR is merged only after its current head is
 fully reviewed, all conversations are resolved, required checks are green, and
 merge authority is explicit.
 
@@ -22,15 +22,15 @@ merge authority is explicit.
   human review, report not-ready and name skill `ai-skills-pr-review-loop` as the
   caller's next step; do not start that loop from this skill
 - use `references/merge-gate.md` for the hard gate checklist
-- use `references/post-push-review.md` for the requirement that review must
-  exist after the latest push
+- use `references/post-push-review.md` for the requirement that a review
+  must cover the current head commit
 - use `examples/merge-decision.md` when a concrete merge-ready or not-ready
   decision shape helps
 
 # Inputs
 
-- the current PR head commit and latest push timestamp
-- the latest review submission state after that push
+- the current PR head commit
+- the submitted reviews and the commit each one covers
 - the posted independent local agent review or qualifying human review,
   including its author, `commit_id`, and findings
 - unresolved review threads or conversations
@@ -42,7 +42,7 @@ merge authority is explicit.
 
 # Workflow
 
-1. Read the latest push state, review state, thread state, and required checks
+1. Read the current head commit, review state, thread state, and required checks
    for the current PR head.
 2. Verify protected-branch discipline: the PR targets the protected branch from
    a feature branch and does not require direct protected-branch pushes.
@@ -57,8 +57,8 @@ merge authority is explicit.
    are a repository owner authorizing it.
 5. Verify that the PR body links the main issue before merge, such as with
    `Closes #<id>`.
-6. Verify that a completed review exists after the latest push, not only before
-   it.
+6. Verify that a completed review covers the current head commit, not only an
+   earlier one.
 7. Verify through the platform API that this review is a submitted PR review
    from an independent local review subagent, as defined by skill `ai-skills-pr-review-loop`,
    or from a qualifying human reviewer, that its author qualifies, and that its
@@ -86,7 +86,7 @@ merge authority is explicit.
 
 # Guardrails
 
-- do not merge without a review pass after the latest push
+- do not merge without a completed review of the current head commit
 - do not treat self-review, plain PR comments, or unposted session claims as
   sufficient review evidence
 - do not treat an unavailable or blocked reviewer as an implicit pass
@@ -107,7 +107,7 @@ merge authority is explicit.
 - merge authority is explicit and any self-merge exception has owner
   confirmation
 - the PR body links the main issue
-- the latest push is covered by a completed review pass
+- the current head commit is covered by a completed review pass
 - the review evidence is a submitted PR review from an independent local
   subagent or a qualifying human reviewer, with a `commit_id` equal to the
   current head

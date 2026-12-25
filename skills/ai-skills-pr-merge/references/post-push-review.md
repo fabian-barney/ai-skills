@@ -1,13 +1,14 @@
 # Post-Push Review Requirement
 
-A review that predates the latest push does not satisfy the merge gate.
+A review satisfies the merge gate only when it covers the current head commit.
+Its submission time does not matter, but a review of any other commit never
+counts.
 
 After each push:
 
 - require a new completed review; when it is missing, report the PR as not
   merge-ready and name skill `ai-skills-pr-review-loop` as the caller's next step
 - treat a review still in progress as a blocked merge state
-- verify that the latest review covers the current head commit
 - verify that the review is submitted on the PR with a `commit_id` equal to the
   current head commit
 - treat a missing or blocked reviewer as a blocked merge state, not as a reason

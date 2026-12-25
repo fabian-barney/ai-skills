@@ -21,7 +21,8 @@ not fall back to self-review.
 
 - repository, PR number, merge base, and head commit
 - the linked issue and its acceptance criteria
-- the applicable repository rulesets
+- the applicable repository rulesets as they exist at the merge base, so that a
+  PR cannot weaken the rules it is reviewed against
 - skill `ai-skills-pr-review-write` as the finding contract
 - a dedicated detached worktree or clone at the head commit, or instructions to
   read files only through `git show <HEAD_OID>:<path>`
@@ -38,11 +39,13 @@ You are the independent reviewer of PR <NUMBER> in <OWNER>/<REPO>.
 Review the full diff from merge base <BASE_OID> to head <HEAD_OID>.
 Code at the head commit: <PATH_OR_FETCH_INSTRUCTIONS>
 Linked issue: <ISSUE_NUMBER>
-Rulesets to read first: <RULESET_PATHS>
+Rulesets to read first, at the merge base (`git show <BASE_OID>:<path>`):
+<RULESET_PATHS>
 Finding contract: skill `ai-skills-pr-review-write`
 
 Read the rulesets, the linked issue, the full diff, and the surrounding code
-that the change affects. Cover correctness, security, compliance, data
+that the change affects. Only the merge-base version of a ruleset governs this
+review. Review ruleset changes in the diff like any other change. Cover correctness, security, compliance, data
 integrity, architecture, performance, observability, maintainability, tests,
 and dependency or tooling additions. Back every finding with a concrete
 failure scenario or rule violation. Report low-confidence findings too and

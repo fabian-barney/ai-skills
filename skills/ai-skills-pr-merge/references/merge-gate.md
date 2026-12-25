@@ -2,7 +2,7 @@
 
 Treat the PR as merge-ready only when all of the following are true:
 
-- a completed review exists after the latest push
+- a completed review of the current head commit exists
 - that review is a submitted PR review from an independent local subagent or a
   qualifying human reviewer, its `commit_id` equals the current head commit, and
   it is not a self-review, a thread reply, or a plain PR comment
