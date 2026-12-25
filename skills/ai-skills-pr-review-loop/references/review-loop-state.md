@@ -23,13 +23,17 @@ Treat `current-head-oid` as the current PR `headRefOid`.
 Define `review-signal-state` as exactly one of:
 
 - `review-required`: no independent local review is posted for
-  `current-head-oid` and no reviewer is running for it
+  `current-head-oid`, no reviewer is running for it, and it is not
+  `review-blocked`
 - `review-running`: an independent review subagent was started for
   `current-head-oid` and its result is not posted yet
 - `review-submitted`: the result of an independent review subagent is posted
   as a GitHub review whose `commit_id` equals `current-head-oid`
 - `review-blocked`: the harness cannot start an independent subagent, or the
-  reviewer or the posting failed again after one retry
+  reviewer or the posting failed again after one retry for `current-head-oid`
+
+`review-blocked` ends only when the head changes or the reported blocker is
+resolved. Do not start another reviewer on later queue passes before that.
 
 A review tied to an older head never satisfies `current-head-oid`. When a
 session resumes and no reviewer is known to be running, derive the state from
@@ -49,7 +53,7 @@ evaluation round:
 - `review-signal-state` is `review-submitted`
 - `last-reviewed-head-oid` equals `current-head-oid`
 - no open review threads remain
-- the review for `current-head-oid` produced no valid findings
+- no valid finding from the review for `current-head-oid` remains unfixed
 - `low-confidence-findings-audit-status` is `completed` or `not-applicable`
 - required checks are green
 - the PR body links the main issue with an issue-closing link

@@ -30,9 +30,10 @@ non-thread findings before treating the round as clean. This is an audit
 obligation attached to the latest reviewed head, not a new queue state. Record
 the outcome as `completed` or `not-applicable`.
 
-A round without valid findings ends the loop for that PR. After 5 rounds that
-each still produced valid findings, stop the loop for that PR and ask the user
-how to proceed.
+A round ends the loop for that PR when it has no valid findings, or when every
+valid finding was fixed without changing the head, such as in the PR
+description. After 5 rounds that each still produced valid findings, stop the
+loop for that PR and ask the user how to proceed.
 
 If a PR cannot proceed because of missing permissions, missing branch updates,
 or `review-blocked`, keep it in the queue with an explicit blocker instead of

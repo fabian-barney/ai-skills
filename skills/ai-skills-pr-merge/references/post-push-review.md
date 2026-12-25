@@ -13,4 +13,15 @@ After each push:
 - treat a missing or blocked reviewer as a blocked merge state, not as a reason
   for self-review
 
+Accept only these reviews as evidence:
+
+- independent local agent review: the review body starts with
+  `Independent local agent review of` followed by the current head commit
+- human review: the reviewer is neither the PR author nor the acting account,
+  the state is `APPROVED`, or `COMMENTED` with a review summary in the body
+
+GitHub also lists inline comments and thread replies as `COMMENTED` reviews.
+Entries with an empty body are not review evidence. `CHANGES_REQUESTED`,
+`DISMISSED`, and `PENDING` reviews never satisfy the gate.
+
 Passing CI alone is never enough to merge.

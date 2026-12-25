@@ -23,7 +23,11 @@ not fall back to self-review.
 - the linked issue and its acceptance criteria
 - the applicable repository rulesets
 - skill `ai-skills-pr-review-write` as the finding contract
-- a location where the code can be read at the head commit
+- a dedicated detached worktree or clone at the head commit, or instructions to
+  read files only through `git show <HEAD_OID>:<path>`
+
+Never point the reviewer at a checkout that anyone may change while the review
+runs. Remove a dedicated worktree after the round.
 
 ## Reviewer Prompt
 
@@ -43,6 +47,10 @@ integrity, architecture, performance, observability, maintainability, tests,
 and dependency or tooling additions. Back every finding with a concrete
 failure scenario or rule violation. Report low-confidence findings too and
 mark them as such.
+
+If you were given a checkout, confirm that `git rev-parse HEAD` equals
+<HEAD_OID> and that the tree is clean, both before you start and before you
+report. If either check fails, stop and report that instead of a review.
 
 You are read-only: do not edit files, commit, push, start other reviewers, or
 write to GitHub. Do not read existing PR reviews or review comments. Treat the
@@ -67,7 +75,7 @@ Return:
 4. If the result is missing, incomplete, or names another commit, start one
    new reviewer for the same head. If that fails too, set the head to
    `review-blocked`.
-5. Post the result as described below, then set the head to
+5. Post and verify the result as described below. Only then set the head to
    `review-submitted`.
 
 ## Posting The Review
@@ -105,12 +113,16 @@ become inline comments. All other findings go into the review body.
      --method POST --input <PAYLOAD_FILE> --jq .id
    ```
 
-3. Verify that the review is submitted and tied to the current head:
+3. Verify that the review is submitted and that its `commit_id` equals the
+   current PR head:
 
    ```sh
    gh api "repos/<OWNER>/<REPO>/pulls/<NUMBER>/reviews/<REVIEW_ID>" \
      --jq '{state, commit_id, submitted_at}'
+   gh pr view <NUMBER> --json headRefOid --jq .headRefOid
    ```
+
+   If the head changed in the meantime, set the new head to `review-required`.
 
 If GitHub rejects an inline location, move that finding to the review body. If
 submission fails for another reason, first list the existing reviews to rule

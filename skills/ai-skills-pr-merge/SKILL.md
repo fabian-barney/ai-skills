@@ -61,8 +61,9 @@ merge authority is explicit.
 7. Verify through the platform API that this review is a submitted PR review
    from an independent local review subagent, as defined by skill `ai-skills-pr-review-loop`,
    and that its `commit_id` equals the current head commit. Reject self-review,
-   plain PR comments, and unposted session claims as merge-readiness proof. A
-   submitted human review of the current head also satisfies this step.
+   plain PR comments, thread replies, and unposted session claims as
+   merge-readiness proof. A human review satisfies this step only under the
+   conditions in `references/post-push-review.md`.
 8. Verify that all required checks are green for the current head commit.
 9. Verify that no required review conversations remain unresolved.
 10. Verify that the merge method respects repository policy and never requires a
@@ -103,7 +104,8 @@ merge authority is explicit.
 - the PR body links the main issue
 - the latest push is covered by a completed review pass
 - the review evidence is a submitted PR review from an independent local
-  subagent or a human reviewer, with a `commit_id` equal to the current head
+  subagent or a qualifying human reviewer, with a `commit_id` equal to the
+  current head
 - required checks are green on the current head
 - review threads are resolved according to repository policy
 - the merge decision is explicit and auditable

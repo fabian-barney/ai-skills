@@ -76,8 +76,9 @@ after an independent local review subagent has reviewed the latest push.
 7. If a reviewer is still running for `headRefOid`, treat the head as
    `review-running` and continue with the next item without starting another
    reviewer.
-8. Otherwise treat the head as `review-required`. Start one new, independent
-   review subagent with fresh context by following
+8. If the head is `review-blocked` and its blocker is unresolved, report it and
+   continue with the next item. Otherwise treat the head as `review-required`.
+   Start one new, independent review subagent with fresh context by following
    `references/local-review-subagent.md`, record `last-review-started-at`, then
    move on to the next item without blocking.
 9. When the reviewer returns, confirm that `headRefOid` still equals the
@@ -102,7 +103,7 @@ after an independent local review subagent has reviewed the latest push.
    with a new reviewer instead of treating earlier review results as
    sufficient. After 5 rounds that each still produced valid findings, stop
    the loop for that PR and ask the user how to proceed.
-14. If no fixes were needed, verify the PR remains focused on the linked issue
+14. If no push was needed, verify the PR remains focused on the linked issue
    and the PR body contains the issue-closing link, then evaluate the
    review-readiness gate from `references/review-loop-state.md`.
 15. When the review-readiness gate passes and
