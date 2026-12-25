@@ -6,8 +6,8 @@
   only for merge execution
 - `#72` skill `ai-skills-performance-db`: round 1 review had one valid finding
   that was fixed and one low-confidence finding outside the diff that was
-  explained, audit `completed`, fix pushed 2 minutes ago, new head is
-  `review-required`, starting a new reviewer for round 2
+  explained, round 1 audit completed, fix pushed 2 minutes ago, new head is
+  `review-required` with audit `pending`, starting a new reviewer for round 2
 - `#73` skill `ai-skills-release-github`: independent reviewer started for the
   current head, `review-running`, checks still running, loop moved on to the
   next item

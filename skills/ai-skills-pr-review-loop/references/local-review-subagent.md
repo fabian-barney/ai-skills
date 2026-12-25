@@ -66,9 +66,11 @@ Return:
 
 ## Running A Round
 
-1. Capture the current PR `headRefOid`. Fetch the base branch and compute
-   `<BASE_OID>` with `git merge-base origin/<BASE_BRANCH> <HEAD_OID>`. Do not
-   use the tip of the base branch. Record `last-review-started-at` and set the
+1. Capture the current PR `headRefOid`. Fetch both sides with
+   `git fetch origin <BASE_BRANCH> pull/<NUMBER>/head` and confirm that
+   `<HEAD_OID>` is available locally. Compute `<BASE_OID>` with
+   `git merge-base origin/<BASE_BRANCH> <HEAD_OID>`. Do not use the tip of the
+   base branch. Record `last-review-started-at` and set the
    head to `review-running`.
 2. Start one reviewer. Run it in the background when the harness supports
    that, and continue with other active PRs.
@@ -92,6 +94,9 @@ Only two things are withheld from the posted text:
   already exists in released code; post a neutral placeholder that keeps the
   finding count correct, and report the details privately to the user
 
+Keep the same details out of thread replies, outcome comments, commit messages,
+and the PR description.
+
 Post one review per round with event `COMMENT`. GitHub does not let PR authors
 approve or request changes on their own PR. Findings on a line of the diff
 become inline comments. All other findings go into the review body.
@@ -102,7 +107,7 @@ become inline comments. All other findings go into the review body.
    {
      "commit_id": "<HEAD_OID>",
      "event": "COMMENT",
-     "body": "Independent local agent review of `<HEAD_OID>`\n\nResult: <N> findings\n\nCoverage: <COVERAGE>\n\nFindings outside the diff: <FINDINGS_OR_NONE>",
+     "body": "Independent local agent review of `<HEAD_OID>`\n\nRound: <ROUND>\n\nResult: <N> findings\n\nCoverage: <COVERAGE>\n\nFindings outside the diff: <FINDINGS_OR_NONE>",
      "comments": [
        {
          "path": "src/example.ts",

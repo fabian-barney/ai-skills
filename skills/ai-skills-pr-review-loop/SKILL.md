@@ -84,8 +84,9 @@ after an independent local review subagent has reviewed the latest push.
    move on to the next item without blocking.
 9. When the reviewer returns, confirm that `headRefOid` still equals the
    reviewed commit. Discard the result and return to step 5 when it does not.
-   Otherwise post the complete, unfiltered result as one GitHub review pinned
-   to that commit before classifying any finding.
+   Otherwise post the complete result as one GitHub review pinned to that
+   commit before classifying any finding. Withhold only what
+   `references/local-review-subagent.md` requires, such as secret values.
 10. If the harness cannot start an independent subagent, or the reviewer or the
    posting fails again after one retry, treat the head as `review-blocked`,
    report the blocker, and never substitute self-review.
@@ -122,7 +123,7 @@ after an independent local review subagent has reviewed the latest push.
   `review-submitted`, or `review-blocked`
 - one posted GitHub review per completed round, pinned to the reviewed head
   commit and labelled as an independent local agent review
-- low-confidence finding audit status for the latest reviewed head:
+- low-confidence finding audit status for the current head:
   `pending`, `completed`, or `not-applicable`
 - captured session preferences or explicit note that the loop was skipped
 - handled review threads with explicit valid or invalid classification,
@@ -144,7 +145,10 @@ after an independent local review subagent has reviewed the latest push.
 - do not pass implementer reasoning, suspected problems, or earlier findings
   to the reviewer
 - do not let the reviewer edit files, commit, push, or write to GitHub
-- do not drop, merge, or soften reviewer findings before posting them
+- do not drop, merge, or soften reviewer findings before posting them, except
+  for the details that `references/local-review-subagent.md` requires to be
+  withheld
+- do not reveal withheld details in replies, comments, commits, or PR text
 - do not start a second reviewer for a head that is `review-running` or
   `review-submitted`
 - do not present the posted review as a human review or an approval

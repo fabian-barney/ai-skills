@@ -47,7 +47,13 @@ Count `review-round` per PR and increase it for every posted review. Increase
 the counter for the 5-round limit. Reset it to 0 after a round without valid
 findings and when the user decides to continue the loop.
 
-Define `low-confidence-findings-audit-status` as exactly one of:
+When a session resumes, restore `review-round` from the `Round` line of the
+latest loop review. Recount `valid-finding-rounds` from the classifications in
+the thread replies and outcome comments of earlier rounds. If the count stays
+unclear, ask the user before starting another round.
+
+Every push resets `low-confidence-findings-audit-status` to `pending`. Define it
+as exactly one of:
 
 - `pending`: no review is posted for `current-head-oid` yet, or its findings are
   not triaged yet; this value never passes the gate
@@ -61,6 +67,7 @@ evaluation round:
 - `review-signal-state` is `review-submitted`
 - `last-reviewed-head-oid` equals `current-head-oid`
 - no open review threads remain
+- no `CHANGES_REQUESTED` review from an account with write access is outstanding
 - no valid finding from the review for `current-head-oid` remains unfixed
 - `low-confidence-findings-audit-status` is `completed` or `not-applicable`
 - required checks are green

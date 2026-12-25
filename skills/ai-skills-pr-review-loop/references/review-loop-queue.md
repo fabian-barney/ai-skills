@@ -27,7 +27,7 @@ for a head that is already `review-running` or `review-submitted`.
 
 Once the review for the current head is posted, triage its low-confidence and
 non-thread findings before treating the round as clean. This is an audit
-obligation attached to the latest reviewed head, not a new queue state. Record
+obligation attached to the current head, not a new queue state. Record
 the outcome as `completed` or `not-applicable`; until then it is `pending`.
 
 A round ends the loop for that PR when it has no valid findings, or when every
